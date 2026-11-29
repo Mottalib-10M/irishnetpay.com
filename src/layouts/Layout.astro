@@ -207,5 +207,9 @@ const pageUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`;
         });
       })();
     </script>
+    {/* Tableau plus large que l'écran : indice « Swipe… → » (data-indice-defilement) posé juste avant son conteneur défilant, masqué quand il tient ; recalculé au redimensionnement. */}
+    <script is:inline>
+      (function(){function v(){document.querySelectorAll('main .table-scroll, main .overflow-x-auto').forEach(function(b){if(b.closest('astro-island'))return;var d=b.scrollWidth-b.clientWidth>4,p=b.previousElementSibling;if(d&&!(p&&p.hasAttribute('data-indice-defilement'))){p=document.createElement('p');p.setAttribute('data-indice-defilement','');p.className='indice-defilement';p.textContent='Swipe to see the full table \u2192';b.before(p)}if(p&&p.hasAttribute('data-indice-defilement'))p.hidden=!d})}addEventListener('load',v);addEventListener('resize',v)})();
+    </script>
   </body>
 </html>

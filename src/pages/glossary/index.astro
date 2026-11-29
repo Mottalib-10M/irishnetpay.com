@@ -69,13 +69,14 @@ const faqSchemaPilier = {
   })} />
 
   <div class="max-w-5xl mx-auto">
-    <nav class="text-sm text-gray-500 mb-6">
-      <a href="/" class="hover:text-primary">Home</a>
-      <span class="mx-2">/</span>
-      <span class="text-gray-800">Glossary</span>
-    </nav>
-
-    <h1 class="text-3xl font-bold text-gray-900 mb-4">Payroll Terms in Ireland, Explained</h1>
+    <header data-bandeau>
+      <nav class="text-sm text-gray-500 mb-6">
+        <a href="/" class="hover:text-primary">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-gray-800">Glossary</span>
+      </nav>
+      <h1 class="text-3xl font-bold text-gray-900 mb-4">Payroll Terms in Ireland, Explained</h1>
+    </header>
       {/* §21 : the paragraph an answer engine can lift, before the rest of the
           body. The hero is one line: it does not extract. */}
       <p class="mb-8 leading-relaxed text-gray-700">{CITABLE['/glossary/']}</p>
@@ -160,7 +161,7 @@ const faqSchemaPilier = {
     </dl>
   </div>
 
-  <section class="mx-auto max-w-5xl px-4 mt-12 border-t border-gray-200 pt-8">
+  <section class="mx-auto max-w-5xl mt-12 border-t border-gray-200 pt-8">
     <h2 class="text-2xl font-bold" id="faq">Payroll terms in Ireland: frequently asked questions</h2>
     <div class="mt-6 space-y-4">
       {faqSchemaPilier.mainEntity.map((q) => (

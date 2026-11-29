@@ -14,16 +14,18 @@ const rows = [28000, 32000, 36000, 40000, 45000].map((g) => calculateSalary({ gr
   title="First job in Ireland: tax, credits and first payslip"
   description="What to register with Revenue before your first payday, which credits apply automatically, and how to read the payslip that arrives at the end of the month."
 >
-  <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-3">
-    <ol class="flex items-center gap-1">
-      <li><a href="/" class="hover:text-primary">Home</a></li>
-      <li class="before:content-['/'] before:mx-1"><a href="/guides/" class="hover:text-primary">Guides</a></li>
-      <li class="before:content-['/'] before:mx-1">Starting Your First Job in Ireland</li>
-    </ol>
-  </nav>
+  <header data-bandeau>
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-3">
+      <ol class="flex items-center gap-1">
+        <li><a href="/" class="hover:text-primary">Home</a></li>
+        <li class="before:content-['/'] before:mx-1"><a href="/guides/" class="hover:text-primary">Guides</a></li>
+        <li class="before:content-['/'] before:mx-1">Starting Your First Job in Ireland</li>
+      </ol>
+    </nav>
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Starting Your First Job in Ireland: Tax Registration &amp; What to Expect</h1>
+  </header>
 
   <div class="prose prose-slate max-w-none">
-    <h1>Starting Your First Job in Ireland: Tax Registration &amp; What to Expect</h1>
       {/* §21 : the paragraph an answer engine can lift, before the rest of the
           body. The hero is one line: it does not extract. */}
       <ClampLines id="chapeau" class="leading-relaxed text-gray-700">{CITABLE['/guides/first-job-ireland/']}</ClampLines>

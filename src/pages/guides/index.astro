@@ -117,26 +117,29 @@ import { ALL_PAGES } from '../../data/welfare/index';
   title="Tax Guides - Irish Income Tax, USC, PRSI Explained (2026)"
   description="In-depth guides to PAYE income tax, USC, PRSI, tax credits, pension relief, emergency tax, married assessment, and starting your first job in Ireland."
 >
-  <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-3">
-    <ol class="flex items-center gap-1">
-      <li><a href="/" class="hover:text-primary">Home</a></li>
-      <li class="before:content-['/'] before:mx-1">Guides</li>
-    </ol>
-  </nav>
-
+  <header data-bandeau>
+    <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-3">
+      <ol class="flex items-center gap-1">
+        <li><a href="/" class="hover:text-primary">Home</a></li>
+        <li class="before:content-['/'] before:mx-1">Guides</li>
+      </ol>
+    </nav>
+    <div class="text-center max-w-5xl mx-auto">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        Irish Tax Guides: Income Tax, USC and PRSI Explained
+      </h1>
+        {/* §21 : the paragraph an answer engine can lift, before the rest of the
+            body. The hero is one line: it does not extract. */}
+        <ClampLines id="chapeau" class="leading-relaxed text-gray-700">{CITABLE['/guides/']}</ClampLines>
+    </div>
+  </header>
   <div class="text-center max-w-5xl mx-auto mb-10">
-    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-      Irish Tax Guides: Income Tax, USC and PRSI Explained
-    </h1>
-      {/* §21 : the paragraph an answer engine can lift, before the rest of the
-          body. The hero is one line: it does not extract. */}
-      <ClampLines id="chapeau" class="leading-relaxed text-gray-700">{CITABLE['/guides/']}</ClampLines>
-<MiniSimAutonome client:visible principal kind="takehome" lang="en" locale="en-IE" href="/" />
+  <MiniSimAutonome client:visible principal kind="takehome" lang="en" locale="en-IE" href="/" />
 
 
-    <p class="text-lg text-gray-600 leading-relaxed">
-      Plain-English guides to every deduction on your Irish payslip. Written for the 2026 tax year using the latest Revenue rates and thresholds.
-    </p>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Plain-English guides to every deduction on your Irish payslip. Written for the 2026 tax year using the latest Revenue rates and thresholds.
+      </p>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 mb-12">
@@ -185,7 +188,7 @@ import { ALL_PAGES } from '../../data/welfare/index';
     ]
   })} />
 
-  <section class="mx-auto max-w-5xl px-4 pb-2">
+  <section class="mx-auto max-w-5xl pb-2">
     <p class="leading-relaxed text-gray-700">
       These guides are for someone looking at an Irish payslip and trying to work out why it says
       what it says. Each covers one part of the system, names the Revenue publication it relies
@@ -213,7 +216,7 @@ import { ALL_PAGES } from '../../data/welfare/index';
     </p>
   </section>
 
-  <section class="mx-auto max-w-5xl px-4 mt-12 border-t border-gray-200 pt-8">
+  <section class="mx-auto max-w-5xl mt-12 border-t border-gray-200 pt-8">
     <h2 class="text-2xl font-bold" id="faq">Irish income tax, USC and PRSI: frequently asked questions</h2>
     <div class="mt-6 space-y-4">
       {faqSchemaPilier.mainEntity.map((q) => (

@@ -74,13 +74,13 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
             <label htmlFor="inp-status" className="block text-sm font-medium text-gray-700 mb-1">Filing Status</label>
             <div className="relative self-start">
               <select id="inp-status" value={filingStatus} onChange={e => setFilingStatus(e.target.value as FilingStatus)}
-                className="w-full appearance-none truncate rounded-lg border-gray-300 border bg-white pl-3 pr-10 py-2 focus:ring-2 focus:ring-primary focus:border-primary">
+                className="w-full appearance-none truncate rounded-lg border-gray-300 border bg-white pl-3 pr-8 py-2 focus:ring-2 focus:ring-primary focus:border-primary">
                 <option value="single">Single</option>
                 <option value="married_one_income">Married (one income)</option>
                 <option value="married_two_incomes">Married (two incomes)</option>
                 <option value="single_parent">Single Parent</option>
               </select>
-              <svg className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <svg className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
           </div>
           {filingStatus === 'married_two_incomes' && (

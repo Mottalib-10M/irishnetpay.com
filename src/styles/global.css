@@ -168,7 +168,8 @@ main > div > astro-island .bg-white, main > div > astro-island .bg-white p, main
 main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]), main .prose strong.big { font-size:2.1rem !important; line-height:1.15 !important; color:#0B6E4F !important; background:#EEF5F3; border-radius:8px; padding:.05em .3em; }
 /* Sections alternees blanc / teinte */
 /* pas dans le texte des guides (div.prose) : leurs blocs ne sont pas des sections et repoussaient le simulateur sous 461 px */
-main > div:not(.prose) > :is(div,section):nth-child(n+3):nth-child(odd) { background:#DDEBE6; box-shadow:0 0 0 100vmax #DDEBE6; clip-path:inset(0 -100vmax); padding-top:1.5rem; padding-bottom:1.5rem; }
+main > div:not(.prose) > :is(div,section):nth-child(n+3):nth-child(odd) { background:#DDEBE6; box-shadow:0 0 0 100vmax #DDEBE6; clip-path:inset(0 -100vmax); padding-top:1.5rem; padding-bottom:1.5rem; padding-left:0; padding-right:0; border-color:transparent; border-radius:0; }
+/* (2026-11-29) bande teintée pleine largeur : un bloc encadré qui la reçoit perd son retrait intérieur, son contenu reste sur la grille du logo */
 main h2 { color:#0B6E4F !important; border-left:8px solid #FF883E; padding-left:.6rem; }
 main h3 { color:#0B6E4F; }
 /* Boutons pleins 2e couleur, liens soulignes colores */
@@ -189,3 +190,14 @@ body > header .hamburger-line { background:#fff !important; }
 main > div > astro-island .bg-white .bg-white, main > div > astro-island .bg-white :is(input,select) { border:1px solid #CBD5E1 !important; border-top:1px solid #CBD5E1 !important; border-radius:8px !important; box-shadow:none !important; }
 /* Mobile : les trois chiffres côte à côte (net mensuel, net annuel, taux) gardent leur taille d'origine, sinon « €3,304 » sort de sa case. */
 @media (max-width: 640px) { main [data-resultat] .grid-cols-3 [class*="text-2xl"] { font-size:1.25rem !important; padding:0 !important; background:transparent !important; } }
+/* Bandeau des pages intérieures (2026-11-29) : fil d'Ariane et H1 dans un seul conteneur peint, comme le bandeau de l'accueil ;
+   sans lui, le titre restait sur fond clair hors de l'accueil. */
+main [data-bandeau] { background:#0B6E4F; box-shadow:0 0 0 100vmax #0B6E4F; clip-path:inset(-1.5rem -100vmax 0 -100vmax); padding:.25rem 0 .75rem; margin-bottom:1rem; }
+main [data-bandeau], main [data-bandeau] *:not(svg):not(path) { color:#fff !important; }
+body main [data-bandeau] a { color:#fff !important; text-decoration:underline; text-decoration-color:#FF883E; text-decoration-thickness:2px; text-underline-offset:3px; }
+main [data-bandeau] nav { margin-bottom:.5rem !important; }
+main [data-bandeau] h1 { margin-bottom:0 !important; letter-spacing:-0.02em; }
+main [data-bandeau] p { margin-bottom:0; }
+main [data-bandeau] li::before { color:#fff !important; }
+.indice-defilement { margin:1rem 0 .25rem; font-size:.8125rem; font-weight:600; color:#0B6E4F; }
+main [data-bandeau] h1 + * { margin-top:.5rem; }

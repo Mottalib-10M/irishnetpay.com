@@ -64,24 +64,24 @@ import PayBreakdown from '../components/PayBreakdown.astro';
         le badge, les chiffres clés et le tableau passent juste en dessous. */}
     <div class="space-y-4">
       {/* Breadcrumb */}
-      <nav data-chrome aria-label="Breadcrumb" class="text-sm text-gray-500">
-        <ol class="flex items-center gap-1.5 flex-wrap">
-          <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-          <li class="before:content-['/'] before:mx-1.5 before:text-gray-300">{scenario.label} Take Home Pay</li>
-        </ol>
-      </nav>
-
-      {/* Heading */}
-      <div class="text-center max-w-5xl mx-auto">
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-          {scenario.label} - Take Home Pay Ireland 2026
-        </h1>
-        <p class="text-lg text-gray-600 leading-relaxed">
-          Everything you need to know about tax credits, deductions, and net salary
-          as a {scenario.label.toLowerCase()} in Ireland. Use our calculator below to see your
-          exact take-home pay.
-        </p>
-      </div>
+      <header data-bandeau>
+        <nav data-chrome aria-label="Breadcrumb" class="text-sm text-gray-500">
+          <ol class="flex items-center gap-1.5 flex-wrap">
+            <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
+            <li class="before:content-['/'] before:mx-1.5 before:text-gray-300">{scenario.label} Take Home Pay</li>
+          </ol>
+        </nav>
+        <div class="text-center max-w-5xl mx-auto">
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+            {scenario.label} - Take Home Pay Ireland 2026
+          </h1>
+          <p class="text-lg text-gray-600 leading-relaxed">
+            Everything you need to know about tax credits, deductions, and net salary
+            as a {scenario.label.toLowerCase()} in Ireland. Use our calculator below to see your
+            exact take-home pay.
+          </p>
+        </div>
+      </header>
 
       {/* Calculator */}
       <div data-chrome>
