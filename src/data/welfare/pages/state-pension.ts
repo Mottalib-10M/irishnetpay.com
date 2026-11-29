@@ -28,20 +28,20 @@ export const page: WelfarePage = {
 <li>HomeCaring periods, for years spent caring for a child under 12 or an incapacitated person: at most ${n(SPC.maxHomeCaring)} (twenty years);</li>
 <li>credits and HomeCaring periods together: at most ${n(SPC.maxCreditsAndHomeCaring)}.</li>
 </ul>
-<p>Divide the total by ${n(SPC.tcaFull)}. The Department cuts the result at four decimals: in its own example, 1,817 ÷ 2,080 gives 0.8735, so 87.35&nbsp;% of the maximum rate. Applied to ${e(SPC.max, 2)}, that is ${e(Math.floor(1817 / 2080 * 10000) / 10000 * SPC.max, 2)} a week. A carer with ${n(1100)} paid contributions, ${n(300)} credits and ${n(600)} HomeCaring periods reaches ${n(carer.tcaTotal)} usable contributions, ${p(carer.tcaPercent / 100, 2)} of the maximum: ${e(carer.tcaRate, 2)} a week.</p>
+<p>Divide the total by ${n(SPC.tcaFull)}. The Department cuts the result at four decimals: in its own example, 1,817 ÷ 2,080 gives 0.8735, so 87.35% of the maximum rate. Applied to ${e(SPC.max, 2)}, that is ${e(Math.floor(1817 / 2080 * 10000) / 10000 * SPC.max, 2)} a week. A carer with ${n(1100)} paid contributions, ${n(300)} credits and ${n(600)} HomeCaring periods reaches ${n(carer.tcaTotal)} usable contributions, ${p(carer.tcaPercent / 100, 2)} of the maximum: ${e(carer.tcaRate, 2)} a week.</p>
 <p>Voluntary contributions count as paid ones. They can be made by someone who leaves insurable work with at least ${n(SPC.minPaid)} paid contributions, if they apply within the time limit, and they are often the cheapest way to close a gap.</p>`,
     },
     {
       h2: 'The transition from the yearly average, 2025 to 2034',
       html: `<p>Until 2024, the Department paid the better of the TCA and the yearly average method, which divides all paid and credited contributions by the years since you entered insurance. The yearly average favoured people with a short career and few gaps. It is now being phased out, by the year you draw the pension:</p>
 ${table(['Year of drawdown', 'Combined approach', 'Paid'], Object.entries(SPC.yaShare).map(([y, s]) => [y, `${p(s, 0)} yearly average + ${p(1 - s, 0)} TCA`, 'Higher of TCA alone or combined']).concat([['2034 onwards', 'TCA only', 'TCA']]), 'State Pension (Contributory): calculation by year of drawdown')}
-${table(['Yearly average', 'Rate at 100 %'], SPC.yaBands.map((b, i) => [i === 0 ? `${b.from} or more` : `${b.from} to ${SPC.yaBands[i - 1].from - 1}`, e(b.rate, 2)]), 'Yearly average bands, 2026 rates')}
+${table(['Yearly average', 'Rate at 100%'], SPC.yaBands.map((b, i) => [i === 0 ? `${b.from} or more` : `${b.from} to ${SPC.yaBands[i - 1].from - 1}`, e(b.rate, 2)]), 'Yearly average bands, 2026 rates')}
 <p>The yearly average is rounded to the nearest whole number, 47.5 becoming 48. Take someone with ${n(1040)} paid contributions over 20 years in insurance: a yearly average of 52, the top band, but only half the TCA target. Drawn in 2026, the TCA alone pays ${e(gap.tcaRate, 2)}, while the combined approach pays ${p(ya2026, 0)} × ${e(gap.yaRate, 2)} + ${p(1 - ya2026, 0)} × ${e(gap.tcaRate, 2)} = ${e(gap.combined, 2)}, which is what they receive. The same record drawn in 2030 gives ${e(gap2030.weekly, 2)}.</p>`,
     },
     {
       h2: 'Drawing the State Pension later',
       html: `<p>Since January 2024 the pension can be drawn at any age from 66 to 70, with an actuarially increased rate. You choose the drawdown date; contributions paid until then count, which can matter for anyone short of ${n(SPC.minPaid)}. The year of drawdown, not the year you turn 66, sets which combined approach applies.</p>
-${table(['Age at drawdown', 'Maximum weekly rate 2026'], ages.map((a) => [String(a), e(SPC.byAge[a], 2)]), 'Flexible pension: maximum rates (TCA 100 %)')}
+${table(['Age at drawdown', 'Maximum weekly rate 2026'], ages.map((a) => [String(a), e(SPC.byAge[a], 2)]), 'Flexible pension: maximum rates (TCA 100%)')}
 <p>For someone on less than the maximum, the increase is reduced in proportion. Waiting four years means giving up four years of payments, which the higher rate repays slowly: the calculator below shows how many years it takes, before tax and future Budget increases, which apply to both options.</p>`,
       mini: 'spc-defer',
       miniHref: '/guides/pension-tax-relief/',

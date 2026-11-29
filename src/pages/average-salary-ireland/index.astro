@@ -182,7 +182,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
             <td>{r.an}Q2</td>
             <td>&euro;{euro(r.hebdo)}</td>
             <td>&euro;{annuel(r.hebdo)}</td>
-            <td>{i === 0 ? '–' : `+${(100 * (r.hebdo - serie[i - 1].hebdo) / serie[i - 1].hebdo).toFixed(1)} %`}</td>
+            <td>{i === 0 ? '–' : `+${(100 * (r.hebdo - serie[i - 1].hebdo) / serie[i - 1].hebdo).toFixed(1)}%`}</td>
           </tr>
         ))}
       </tbody>

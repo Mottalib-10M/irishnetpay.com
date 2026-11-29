@@ -99,9 +99,9 @@ export const LIVING_WAGE_HOURLY = 14.80;
 // --- 2027 (Budget 2027, 6 October 2026) ---
 /**
  * Year of assessment 2027. Bands and credits: Finance (No. 2) Bill 2026, sections 2 and 3, as initiated on
- * 19 October 2026 (USC 2 % ceiling €30,300; cut-off €46,500 / €50,500 / €55,500; two-income increase €37,500;
+ * 19 October 2026 (USC 2% ceiling €30,300; cut-off €46,500 / €50,500 / €55,500; two-income increase €37,500;
  * personal €2,125 / €4,250; employee and earned income €2,125; home carer €2,050). The Single Person Child Carer
- * Credit, the USC exemption and the 0.5 % band are not amended. PRSI: 4.35 % to 30 September 2027, 4.5 % from
+ * Credit, the USC exemption and the 0.5% band are not amended. PRSI: 4.35% to 30 September 2027, 4.5% from
  * 1 October 2027 (Department of Finance, Budget 2027 tax policy changes); employer PRSI +0.15 point on the same
  * date and higher-rate threshold €600 a week from 1 January 2027 (Citizens Information, Budget 2027).
  * Minimum wage €14.94 from 1 January 2027 (S.I. No. 533 of 2026).
@@ -119,7 +119,7 @@ export const RATES_2027 = {
   ] as USCBand[],
   PRSI_RATE_JAN_SEP: 0.0435,
   PRSI_RATE_OCT_DEC: 0.045,
-  PRSI_RATE: (0.0435 * 9 + 0.045 * 3) / 12, // 4.3875 %
+  PRSI_RATE: (0.0435 * 9 + 0.045 * 3) / 12, // 4.3875%
   EMPLOYER_PRSI_RATE_LOW: (0.0915 * 9 + 0.093 * 3) / 12,
   EMPLOYER_PRSI_RATE_HIGH: (0.114 * 9 + 0.1155 * 3) / 12,
   EMPLOYER_PRSI_WEEKLY_THRESHOLD: 600,

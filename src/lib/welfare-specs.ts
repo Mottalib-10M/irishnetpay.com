@@ -67,7 +67,7 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
       const rows: Array<[string, string]> = s.periods.slice(1).map((p, i) => [label(i + 1, p.weeks), `${eur(p.weekly, 2)}${tag(p)}`]);
       rows.push([`Total over ${s.weeks} weeks`, eur(s.total)]);
       const first = s.periods[0];
-      return { head: [`${label(0, first.weeks)}${tag(first)}`, wk(first.weekly)], rows, note: c >= JPRB.longPaidContributions ? '260 or more paid contributions: 39 weeks in three steps.' : 'Between 104 and 259 paid contributions: 26 weeks at 50 %, capped at €300.' };
+      return { head: [`${label(0, first.weeks)}${tag(first)}`, wk(first.weekly)], rows, note: c >= JPRB.longPaidContributions ? '260 or more paid contributions: 39 weeks in three steps.' : 'Between 104 and 259 paid contributions: 26 weeks at 50%, capped at €300.' };
     },
   },
   'jb-parttime': {
@@ -181,7 +181,7 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
     run: (v) => {
       const income = wfpIncomeFromGross(v.h as 0 | 1 | 2, v.y, v.h === 2 ? v.q : 0);
       const r = workingFamilyPayment(v.n, income);
-      return { head: ['Working Family Payment per week', wk(r.weekly)], rows: [['Assessable family income', wk(income)], ['Income limit for your family', wk(r.limit)], ['Over 52 weeks', eur(r.weekly * 52)]], note: r.eligible ? (r.floor ? 'The €20 weekly minimum applies.' : '60 % of the gap between the limit and your income. Paid for 52 weeks, tax-free.') : 'Income at or above the limit for your family size: no payment.' };
+      return { head: ['Working Family Payment per week', wk(r.weekly)], rows: [['Assessable family income', wk(income)], ['Income limit for your family', wk(r.limit)], ['Over 52 weeks', eur(r.weekly * 52)]], note: r.eligible ? (r.floor ? 'The €20 weekly minimum applies.' : '60% of the gap between the limit and your income. Paid for 52 weeks, tax-free.') : 'Income at or above the limit for your family size: no payment.' };
     },
   },
   'wfp-net': {
@@ -251,7 +251,7 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
     title: 'Stamp Duty on a home in Ireland', cta: 'Help to Buy on a new home',
     inputs: [
       { id: 'v', label: 'Purchase price', def: 450000, unit: '€', max: 100000000 },
-      { id: 'b', label: 'Property', def: 0, options: [{ value: '0', label: 'Second-hand home' }, { value: '1', label: 'New home, price includes 13.5 % VAT' }, { value: '2', label: 'New home, price excludes VAT' }] },
+      { id: 'b', label: 'Property', def: 0, options: [{ value: '0', label: 'Second-hand home' }, { value: '1', label: 'New home, price includes 13.5% VAT' }, { value: '2', label: 'New home, price excludes VAT' }] },
       { id: 'ab', label: 'Three or more apartments in one block', def: 0, options: YES_NO },
     ],
     run: ({ v, b, ab }) => {
@@ -267,7 +267,7 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
     inputs: [{ id: 'v', label: 'Price of the new home, VAT included', def: 420000, unit: '€', max: 100000000 }, { id: 't', label: 'Income tax and DIRT paid in the last 4 years', def: 40000, unit: '€', max: 10000000 }],
     run: ({ v, t }) => {
       const d = stampDuty(v, 'newInclVat').duty; const h = helpToBuy(v, v * 0.9, t).amount;
-      return { head: ['Help to Buy minus Stamp Duty', eur(h - d)], rows: [['Stamp Duty', eur(d)], ['Help to Buy refund (90 % mortgage)', eur(h)]], note: v > HTB.priceCap ? 'Above €500,000 the home does not qualify for Help to Buy.' : undefined };
+      return { head: ['Help to Buy minus Stamp Duty', eur(h - d)], rows: [['Stamp Duty', eur(d)], ['Help to Buy refund (90% mortgage)', eur(h)]], note: v > HTB.priceCap ? 'Above €500,000 the home does not qualify for Help to Buy.' : undefined };
     },
   },
 
@@ -281,8 +281,8 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
     ],
     run: ({ v, m, t }) => {
       const r = helpToBuy(v, m, t);
-      const why = { price: `Price above ${eur(HTB.priceCap)}: not a qualifying home.`, mortgage: `Mortgage at ${pct(r.ltv, 1)} of the price: at least ${pct(HTB.minLtv, 0)} is required.`, cap: 'Capped at €30,000 per property, however many buyers.', tenPercent: 'Limited to 10 % of the price.', tax: 'Limited to the income tax and DIRT you paid.' }[r.binding];
-      return { head: ['Help to Buy refund', eur(r.amount)], rows: [['Ceiling', eur(r.limits.cap)], ['10 % of the price', eur(r.limits.tenPercent)], ['Your tax over 4 years', eur(r.limits.tax)], ['Loan to value', pct(r.ltv, 1)]], note: why };
+      const why = { price: `Price above ${eur(HTB.priceCap)}: not a qualifying home.`, mortgage: `Mortgage at ${pct(r.ltv, 1)} of the price: at least ${pct(HTB.minLtv, 0)} is required.`, cap: 'Capped at €30,000 per property, however many buyers.', tenPercent: 'Limited to 10% of the price.', tax: 'Limited to the income tax and DIRT you paid.' }[r.binding];
+      return { head: ['Help to Buy refund', eur(r.amount)], rows: [['Ceiling', eur(r.limits.cap)], ['10% of the price', eur(r.limits.tenPercent)], ['Your tax over 4 years', eur(r.limits.tax)], ['Loan to value', pct(r.ltv, 1)]], note: why };
     },
   },
   'htb-tax': {
@@ -290,7 +290,7 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
     inputs: [{ id: 'v', label: 'Price of the new home', def: 350000, unit: '€', max: 100000000 }, { id: 'b', label: 'Buyers', def: 2, options: [{ value: '1', label: 'One' }, { value: '2', label: 'Two' }] }],
     run: ({ v, b }) => {
       const r = helpToBuy(v, v, 0);
-      return { head: ['Income tax + DIRT needed over 4 years', eur(r.taxForFull)], rows: [['Per buyer, split evenly', eur(r.taxForFull / Math.max(1, b))], ['Per buyer per year', eur(r.taxForFull / Math.max(1, b) / HTB.taxYears)], ['Minimum mortgage (70 %)', eur(v * HTB.minLtv)]], note: v > HTB.priceCap ? 'Above €500,000: no Help to Buy at all.' : 'USC and PRSI do not count: only income tax and DIRT.' };
+      return { head: ['Income tax + DIRT needed over 4 years', eur(r.taxForFull)], rows: [['Per buyer, split evenly', eur(r.taxForFull / Math.max(1, b))], ['Per buyer per year', eur(r.taxForFull / Math.max(1, b) / HTB.taxYears)], ['Minimum mortgage (70%)', eur(v * HTB.minLtv)]], note: v > HTB.priceCap ? 'Above €500,000: no Help to Buy at all.' : 'USC and PRSI do not count: only income tax and DIRT.' };
     },
   },
 };

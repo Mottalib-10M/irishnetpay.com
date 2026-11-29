@@ -23,7 +23,7 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
   const [filingStatus, setFilingStatus] = useState<FilingStatus>(initialStatus);
   const [pensionText, setPensionText] = useState(String(initialPension));
   const [creditsText, setCreditsText] = useState('0');
-  // Marié, deux revenus : le salaire du conjoint fixe la part de la tranche à 20 % (audit de Sami du 2026-10-28).
+  // Marié, deux revenus : le salaire du conjoint fixe la part de la tranche à 20% (audit de Sami du 2026-10-28).
   const [spouseText, setSpouseText] = useState('');
   // Marié, un revenu : crédit Home Carer seulement si le conjoint au foyer s'occupe d'une personne à charge.
   const [homeCarer, setHomeCarer] = useState(false);

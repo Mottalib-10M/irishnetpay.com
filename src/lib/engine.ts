@@ -194,7 +194,7 @@ function calculateEmployerPRSI(grossAnnual: number, year: TaxYear): number {
 /** Rate on the next euro earned today: PRSI at the rate in force since 1 October 2026, not the yearly average. */
 function calculateMarginalRate(taxableIncome: number, cutoff: number, year: TaxYear): number {
   const { USC_BANDS } = rates(year);
-  // 2027: the rate in force from January (4.35 %); 2026: the rate in force since 1 October 2026.
+  // 2027: the rate in force from January (4.35%); 2026: the rate in force since 1 October 2026.
   const prsiNow = year === 2027 ? RATES_2027.PRSI_RATE_JAN_SEP : PRSI_RATE_OCT_DEC;
   const incomeTaxMarginal = taxableIncome > cutoff ? HIGHER_RATE : STANDARD_RATE;
 

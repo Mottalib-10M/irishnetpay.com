@@ -46,7 +46,7 @@ const faqSchema = {
 const otherScenarios = taxScenarios.filter((s) => s.slug !== scenario.slug);
 
 /* Le calculateur s'ouvre sur la situation de la page (premier écran, RECETTE §5). La
-   cotisation retraite de départ est le plus bas des plafonds par âge (15 %, moins de 30 ans). */
+   cotisation retraite de départ est le plus bas des plafonds par âge (15%, moins de 30 ans). */
 const STATUS: Record<string, FilingStatus> = { 'married-one-income': 'married_one_income', 'married-two-incomes': 'married_two_incomes', 'single-parent': 'single_parent' };
 const PENSION = 15;
 import { faqsSituation } from '../lib/faq-complement';

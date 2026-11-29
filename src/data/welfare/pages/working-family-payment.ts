@@ -11,7 +11,7 @@ const exGrossWfp = workingFamilyPayment(3, exGross);
 export const page: WelfarePage = {
   path: '/social-welfare/working-family-payment/',
   nav: 'Working Family Payment',
-  card: 'Income limits by family size from January 2026, the 60 % rule and a calculator from gross pay.',
+  card: 'Income limits by family size from January 2026, the 60% rule and a calculator from gross pay.',
   title: 'Working Family Payment 2026: Limits & Weekly Calculator',
   description: `Working Family Payment 2026: limits from ${e(L[0])} a week (1 child) to ${e(L[L.length - 1])} (8+), paid at ${p(WFP.rate)} of the gap, at least ${e(WFP.minimum)} a week. Calculated from your gross pay.`,
   h1: 'Working Family Payment in 2026: limits and how much you get',
@@ -21,7 +21,7 @@ export const page: WelfarePage = {
   sections: [
     {
       h2: 'Working Family Payment income limits from January 2026',
-      html: `${table(['Children', 'Weekly family income must be under', 'Maximum gap paid at 60 %'], L.map((lim, i) => [i === L.length - 1 ? `${i + 1} or more` : String(i + 1), e(lim), `${e(lim * WFP.rate, 2)} if income were nil`]), 'Working Family Payment income limits from 1 January 2026 (SW19)')}
+      html: `${table(['Children', 'Weekly family income must be under', 'Maximum gap paid at 60%'], L.map((lim, i) => [i === L.length - 1 ? `${i + 1} or more` : String(i + 1), e(lim), `${e(lim * WFP.rate, 2)} if income were nil`]), 'Working Family Payment income limits from 1 January 2026 (SW19)')}
 <p>The third column is only the arithmetic ceiling: in practice someone working ${WFP.hoursPerFortnight} hours a fortnight always has some income. With two children and an assessable family income of ${e(640)} a week, the gap to the ${e(L[1])} limit is ${e(ex.gap)} and the payment ${e(ex.weekly, 2)} a week, ${e(ex.weekly * WFP.weeks)} over the year.</p>`,
     },
     {

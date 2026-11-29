@@ -60,9 +60,9 @@ const historique = [
 
 const reduits = [
   { age: 'Aged 20 and over', part: 1.00, libelle: 'Full rate' },
-  { age: 'Aged 19', part: 0.90, libelle: '90 % of the full rate' },
-  { age: 'Aged 18', part: 0.80, libelle: '80 % of the full rate' },
-  { age: 'Under 18', part: 0.70, libelle: '70 % of the full rate' },
+  { age: 'Aged 19', part: 0.90, libelle: '90% of the full rate' },
+  { age: 'Aged 18', part: 0.80, libelle: '80% of the full rate' },
+  { age: 'Under 18', part: 0.70, libelle: '70% of the full rate' },
 ];
 import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 ---
@@ -168,7 +168,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
           <tr>
             <td>{r.an}</td>
             <td>&euro;{eur2(r.taux)}</td>
-            <td>{i === 0 ? '–' : (r.taux === historique[i - 1].taux ? 'unchanged' : `+${(100 * (r.taux - historique[i - 1].taux) / historique[i - 1].taux).toFixed(1)} %`)}</td>
+            <td>{i === 0 ? '–' : (r.taux === historique[i - 1].taux ? 'unchanged' : `+${(100 * (r.taux - historique[i - 1].taux) / historique[i - 1].taux).toFixed(1)}%`)}</td>
             <td>&euro;{eur(brut(r.taux))}</td>
           </tr>
         ))}

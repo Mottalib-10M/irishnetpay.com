@@ -8,7 +8,7 @@ import { SRCOP, TAX_CREDITS, USC_BANDS, USC_EXEMPTION, MINIMUM_WAGE_HOURLY, EMPL
 // Tous les montants viennent du moteur et des deux jeux de paramètres (2026 et 2027) : rien n'est écrit à la main.
 const eur = (n: number) => Math.round(n).toLocaleString('en-IE');
 const eur2 = (n: number) => n.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pc = (x: number, d = 1) => `${(x * 100).toFixed(d)} %`;
+const pc = (x: number, d = 1) => `${(x * 100).toFixed(d)}%`;
 const calc = (g: number, filingStatus: 'single' | 'married_one_income' = 'single', year?: 2027) => calculateSalary({ grossAnnual: g, filingStatus, pensionRate: 0, additionalCredits: 0, year });
 const salaries = [30_000, 40_000, 50_000, 60_000, 80_000, 100_000];
 const rows = salaries.map((g) => { const o = calc(g); const n = calc(g, 'single', 2027); return { g, o: o.netAnnual, n: n.netAnnual, d: n.netAnnual - o.netAnnual, m: n.netMonthly }; });
@@ -19,7 +19,7 @@ const min2027 = calc(Math.round(N.MINIMUM_WAGE_HOURLY * 39 * 52 * 100) / 100, 's
 const faqs = [
   {
     question: 'What are the tax bands in Ireland for 2027?',
-    answer: `Income tax stays at 20 % and 40 %. The 20 % band rises by €2,500: €${eur(N.SRCOP.single)} for a single person, €${eur(N.SRCOP.single_parent)} for a single parent with the Single Person Child Carer Credit, €${eur(N.MARRIED_BASE_BAND)} for a married couple or civil partners with one income, and up to €${eur(N.SRCOP.married_two_incomes)} for a couple with two incomes, the second band being capped at €${eur(N.MARRIED_TWO_INCOMES_INCREASE_MAX)} or the lower income.`,
+    answer: `Income tax stays at 20% and 40%. The 20% band rises by €2,500: €${eur(N.SRCOP.single)} for a single person, €${eur(N.SRCOP.single_parent)} for a single parent with the Single Person Child Carer Credit, €${eur(N.MARRIED_BASE_BAND)} for a married couple or civil partners with one income, and up to €${eur(N.SRCOP.married_two_incomes)} for a couple with two incomes, the second band being capped at €${eur(N.MARRIED_TWO_INCOMES_INCREASE_MAX)} or the lower income.`,
   },
   {
     question: 'How much are tax credits in 2027?',
@@ -27,11 +27,11 @@ const faqs = [
   },
   {
     question: 'How much more will I take home in 2027?',
-    answer: `On €50,000 as a single PAYE employee, take-home pay goes from €${eur(ex.o)} to €${eur(ex.n)} over the year, €${eur(ex.d)} more, or about €${eur(ex.d / 12)} a month. The gain comes from the wider 20 % band, the €250 of extra credits and the wider 2 % USC band, less the PRSI increase of 1 October 2027.`,
+    answer: `On €50,000 as a single PAYE employee, take-home pay goes from €${eur(ex.o)} to €${eur(ex.n)} over the year, €${eur(ex.d)} more, or about €${eur(ex.d / 12)} a month. The gain comes from the wider 20% band, the €250 of extra credits and the wider 2% USC band, less the PRSI increase of 1 October 2027.`,
   },
   {
     question: 'Does PRSI go up in 2027?',
-    answer: 'Yes, on 1 October 2027. Employee PRSI rises from 4.35 % to 4.5 %, the fourth step of the increase agreed for 2024 to 2028, and employer rates rise by the same 0.15 point. From 1 January 2027 the weekly pay at which the higher employer rate starts moves from €552 to €600, to follow the new minimum wage.',
+    answer: 'Yes, on 1 October 2027. Employee PRSI rises from 4.35% to 4.5%, the fourth step of the increase agreed for 2024 to 2028, and employer rates rise by the same 0.15 point. From 1 January 2027 the weekly pay at which the higher employer rate starts moves from €552 to €600, to follow the new minimum wage.',
   },
   {
     question: 'Is the Budget 2027 tax package law yet?',
@@ -42,7 +42,7 @@ const faqs = [
 
 <Layout
   title="Tax Rates Ireland 2027: Bands, Credits, USC and PRSI vs 2026"
-  description="Irish tax rates for 2027 next to 2026: the 20 % band at €46,500, credits of €2,125, USC 2 % to €30,300, PRSI at 4.5 % from October, and what you take home."
+  description="Irish tax rates for 2027 next to 2026: the 20% band at €46,500, credits of €2,125, USC 2% to €30,300, PRSI at 4.5% from October, and what you take home."
 >
   <header data-bandeau>
     <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-3">
@@ -57,12 +57,12 @@ const faqs = [
   <div class="prose prose-slate max-w-none">
     <ClampLines id="chapeau">
       Tax rates in Ireland for 2027 were set by Budget 2027 on 6 October 2026 and written into the Finance (No. 2)
-      Bill 2026. Income tax stays at 20 % and 40 %, but the amount taxed at 20 % rises by €2,500, to
+      Bill 2026. Income tax stays at 20% and 40%, but the amount taxed at 20% rises by €2,500, to
       <strong>€{eur(N.SRCOP.single)}</strong> for a single person. The personal, employee and earned income tax
-      credits each go up by €125, to <strong>€{eur(N.TAX_CREDITS.employee_paye)}</strong>, and the 2 % USC band now
+      credits each go up by €125, to <strong>€{eur(N.TAX_CREDITS.employee_paye)}</strong>, and the 2% USC band now
       runs to <strong>€{eur2(30_300).replace('.00', '')}</strong>, so that a full-time job on the new minimum wage of
-      €{eur2(N.MINIMUM_WAGE_HOURLY)} an hour stays out of the 3 % band. Against that, employee PRSI rises from
-      4.35 % to 4.5 % on 1 October 2027. For a single employee on €50,000, the net effect is
+      €{eur2(N.MINIMUM_WAGE_HOURLY)} an hour stays out of the 3% band. Against that, employee PRSI rises from
+      4.35% to 4.5% on 1 October 2027. For a single employee on €50,000, the net effect is
       €{eur(ex.d)} more take-home pay over the year. The tables below set every 2027 rate beside its 2026 value,
       and the calculator works out your own figure with both years’ rules.
     </ClampLines>
@@ -70,7 +70,7 @@ const faqs = [
 
     <h2>Income tax bands, 2026 and 2027</h2>
     <table>
-      <thead><tr><th>Status</th><th>20 % band 2026</th><th>20 % band 2027</th></tr></thead>
+      <thead><tr><th>Status</th><th>20% band 2026</th><th>20% band 2027</th></tr></thead>
       <tbody>
         <tr><td>Single or widowed</td><td>€{eur(SRCOP.single)}</td><td>€{eur(N.SRCOP.single)}</td></tr>
         <tr><td>Single parent (Child Carer Credit)</td><td>€{eur(SRCOP.single_parent)}</td><td>€{eur(N.SRCOP.single_parent)}</td></tr>
@@ -80,7 +80,7 @@ const faqs = [
       </tbody>
     </table>
     <p>
-      Income above the band is taxed at 40 %. The two-income band is not one pot: each spouse keeps a band of
+      Income above the band is taxed at 40%. The two-income band is not one pot: each spouse keeps a band of
       their own, the higher earner €{eur(N.MARRIED_BASE_BAND)} and the lower earner up to €{eur(N.MARRIED_TWO_INCOMES_INCREASE_MAX)},
       limited to their own income, so a couple only reaches €{eur(N.SRCOP.married_two_incomes)} if the lower income
       is at least €{eur(N.MARRIED_TWO_INCOMES_INCREASE_MAX)}. The <a href="/guides/married-tax-assessment/">married tax assessment guide</a>
@@ -112,12 +112,12 @@ const faqs = [
     <table>
       <thead><tr><th>Charge</th><th>2026</th><th>2027</th></tr></thead>
       <tbody>
-        <tr><td>USC 0.5 %</td><td>first €{eur(USC_BANDS[0].max)}</td><td>first €{eur(N.USC_BANDS[0].max)}</td></tr>
-        <tr><td>USC 2 %</td><td>to €{eur(USC_BANDS[1].max)}</td><td>to €{eur(N.USC_BANDS[1].max)}</td></tr>
-        <tr><td>USC 3 %</td><td>to €{eur(USC_BANDS[2].max)}</td><td>to €{eur(N.USC_BANDS[2].max)}</td></tr>
-        <tr><td>USC 8 %</td><td>above €{eur(USC_BANDS[2].max)}</td><td>above €{eur(N.USC_BANDS[2].max)}</td></tr>
+        <tr><td>USC 0.5%</td><td>first €{eur(USC_BANDS[0].max)}</td><td>first €{eur(N.USC_BANDS[0].max)}</td></tr>
+        <tr><td>USC 2%</td><td>to €{eur(USC_BANDS[1].max)}</td><td>to €{eur(N.USC_BANDS[1].max)}</td></tr>
+        <tr><td>USC 3%</td><td>to €{eur(USC_BANDS[2].max)}</td><td>to €{eur(N.USC_BANDS[2].max)}</td></tr>
+        <tr><td>USC 8%</td><td>above €{eur(USC_BANDS[2].max)}</td><td>above €{eur(N.USC_BANDS[2].max)}</td></tr>
         <tr><td>USC exemption</td><td>income up to €{eur(USC_EXEMPTION)}</td><td>income up to €{eur(USC_EXEMPTION)} (unchanged)</td></tr>
-        <tr><td>Employee PRSI (Class A)</td><td>4.2 %, 4.35 % from 1 October</td><td>4.35 %, 4.5 % from 1 October</td></tr>
+        <tr><td>Employee PRSI (Class A)</td><td>4.2%, 4.35% from 1 October</td><td>4.35%, 4.5% from 1 October</td></tr>
         <tr><td>Employer PRSI higher-rate threshold</td><td>€{eur(EMPLOYER_PRSI_WEEKLY_THRESHOLD)} a week</td><td>€{eur(N.EMPLOYER_PRSI_WEEKLY_THRESHOLD)} a week</td></tr>
         <tr><td>National minimum wage</td><td>€{eur2(MINIMUM_WAGE_HOURLY)} an hour</td><td>€{eur2(N.MINIMUM_WAGE_HOURLY)} an hour</td></tr>
       </tbody>
@@ -143,7 +143,7 @@ const faqs = [
     </table>
     <p>
       The gain is not linear. Up to about €30,000 it comes mostly from the credits and the USC band; from
-      €{eur(N.SRCOP.single)} upwards the wider 20 % band adds its full €{eur(2_500 * 0.2)} (€2,500 moved from 40 % to 20 %),
+      €{eur(N.SRCOP.single)} upwards the wider 20% band adds its full €{eur(2_500 * 0.2)} (€2,500 moved from 40% to 20%),
       which is why the gain levels off for higher salaries, minus a PRSI rise that keeps growing with pay.
       A married couple on one income of €70,000 goes from €{eur(married.o.netAnnual)} to
       €{eur(married.n.netAnnual)}, €{eur(married.n.netAnnual - married.o.netAnnual)} more, because both the band and

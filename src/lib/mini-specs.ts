@@ -16,7 +16,7 @@ const C27 = (s: number, st = 0) => calculateSalary({ grossAnnual: s, filingStatu
 const SPECS: Record<string, MiniSpec> = {
   y2027: { title: 'Your take-home pay in 2027', cta: 'Full salary calculator (2026)', inputs: [salary(), { id: 't', label: 'Tax status', def: 0, options: STATUS }], run: ({ s, t }) => {
     const n = C27(s, t); const o = C(s, t); const d = n.netAnnual - o.netAnnual;
-    return { head: ['Take-home per month in 2027', eur(n.netMonthly)], rows: [['Same salary in 2026, per month', eur(o.netMonthly)], ['Change over the year', `${d < 0 ? '−' : '+'}${eur(Math.abs(d))}`], ['Income tax 2027', eur(n.incomeTaxNet)], ['USC 2027', eur(n.usc)], ['PRSI 2027', eur(n.prsi)]], note: 'Finance (No. 2) Bill 2026 rates, PRSI 4.35 % then 4.5 % from 1 October 2027.' };
+    return { head: ['Take-home per month in 2027', eur(n.netMonthly)], rows: [['Same salary in 2026, per month', eur(o.netMonthly)], ['Change over the year', `${d < 0 ? '−' : '+'}${eur(Math.abs(d))}`], ['Income tax 2027', eur(n.incomeTaxNet)], ['USC 2027', eur(n.usc)], ['PRSI 2027', eur(n.prsi)]], note: 'Finance (No. 2) Bill 2026 rates, PRSI 4.35% then 4.5% from 1 October 2027.' };
   } },
   takehome: { title: 'Your take-home pay', cta: 'Full salary calculator', inputs: [salary(), { id: 't', label: 'Tax status', def: 0, options: STATUS }], run: ({ s, t }) => {
     const r = C(s, t); return { head: ['Take-home per month', eur(r.netMonthly)], rows: [['Income tax per year', eur(r.incomeTaxNet)], ['USC per year', eur(r.usc)], ['PRSI per year', eur(r.prsi)]] };
@@ -40,7 +40,7 @@ const SPECS: Record<string, MiniSpec> = {
     const a = C(s, 0); const b = C(s, 1); return { head: ['Extra take-home, married one income', eur(b.netAnnual - a.netAnnual)], rows: [['Take-home as single', eur(a.netAnnual)], ['Take-home, married one income', eur(b.netAnnual)]] };
   } },
   emergency: { title: 'What emergency tax costs you each month', cta: 'Full salary calculator', inputs: [salary(45000)], run: ({ s }) => {
-    const r = C(s); const m = s / 12; const emergency = m * 0.4 + m * 0.08 + r.prsiMonthly; const normal = r.incomeTaxMonthly + r.uscMonthly + r.prsiMonthly; return { head: ['Overpaid per month on emergency tax', eur(Math.max(0, emergency - normal))], rows: [['Normal deductions per month', eur(normal)], ['Emergency: 40 % tax, 8 % USC, no credits', eur(emergency)]], note: 'Refunded once Revenue has your details and issues your tax credits. The first pay period is taxed less harshly.' };
+    const r = C(s); const m = s / 12; const emergency = m * 0.4 + m * 0.08 + r.prsiMonthly; const normal = r.incomeTaxMonthly + r.uscMonthly + r.prsiMonthly; return { head: ['Overpaid per month on emergency tax', eur(Math.max(0, emergency - normal))], rows: [['Normal deductions per month', eur(normal)], ['Emergency: 40% tax, 8% USC, no credits', eur(emergency)]], note: 'Refunded once Revenue has your details and issues your tax credits. The first pay period is taxed less harshly.' };
   } },
   minwage: { title: 'Minimum wage take-home pay', cta: 'Full salary calculator', inputs: [{ id: 'h', label: 'Hourly rate', def: 14.15, unit: '€', max: 1000, decimals: 2 }, { id: 'w', label: 'Hours per week', def: 39, unit: 'h', max: 80 }], run: ({ h, w }) => {
     const g = h * w * 52; const r = C(g); return { head: ['Take-home per week', eur(r.netWeekly)], rows: [['Gross per year', eur(g)], ['Take-home per month', eur(r.netMonthly)]] };

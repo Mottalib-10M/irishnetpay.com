@@ -14,7 +14,7 @@ const ex = helpToBuy(380_000, 300_000, 45_000);
 export const page: WelfarePage = {
   path: '/help-to-buy-ireland/',
   nav: 'Help to Buy',
-  card: 'The refund on a first new home: the €30,000 cap, 10 % of the price and four years of tax.',
+  card: 'The refund on a first new home: the €30,000 cap, 10% of the price and four years of tax.',
   title: 'Help to Buy Ireland 2026: €30,000 Refund Calculator',
   description: `Help to Buy Ireland 2026: the lesser of ${e(HTB.max)}, ${p(HTB.priceShare)} of a new home's price (max price ${e(HTB.priceCap)}) and your income tax and DIRT over 4 years. Free calculator.`,
   h1: 'Help to Buy in 2026: how much of your tax comes back',

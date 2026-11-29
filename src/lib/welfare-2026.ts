@@ -184,7 +184,7 @@ export const SPC = {
   maxCreditsAndHomeCaring: 1040,
   /** Share of the yearly average rate in the combined approach, by year of drawdown. */
   yaShare: { 2025: 0.9, 2026: 0.8, 2027: 0.7, 2028: 0.6, 2029: 0.5, 2030: 0.4, 2031: 0.3, 2032: 0.2, 2033: 0.1 } as Record<number, number>,
-  /** Yearly average bands (rate payable at 100 %). */
+  /** Yearly average bands (rate payable at 100%). */
   yaBands: [
     { from: 48, rate: 299.3 },
     { from: 40, rate: 293.5 },
@@ -206,7 +206,7 @@ export const STAMP_DUTY = {
     { upTo: 1_500_000, rate: 0.02 },
     { upTo: Infinity, rate: 0.06 },
   ],
-  /** Three or more apartments in the same block: 1 % then 2 % with no 6 % band. */
+  /** Three or more apartments in the same block: 1% then 2% with no 6% band. */
   apartmentBlockBands: [
     { upTo: 1_000_000, rate: 0.01 },
     { upTo: Infinity, rate: 0.02 },
@@ -217,7 +217,7 @@ export const STAMP_DUTY = {
   nonResidential: 0.075,
   curtilageAcres: 1,
   ratesFrom: '2024-10-02',
-  /** File and pay within 44 days of execution; surcharge 5 % to day 92 (cap €12,695), 10 % after (cap €63,485); interest 0.0219 % a day (Revenue, late filing and paying). */
+  /** File and pay within 44 days of execution; surcharge 5% to day 92 (cap €12,695), 10% after (cap €63,485); interest 0.0219% a day (Revenue, late filing and paying). */
   fileWithinDays: 44,
   surcharge: [{ afterDays: 44, rate: 0.05, cap: 12_695 }, { afterDays: 92, rate: 0.1, cap: 63_485 }],
   dailyInterest: 0.000219,

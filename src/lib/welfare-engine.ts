@@ -104,7 +104,7 @@ export function capitalMeans(capital: number, bands: ReadonlyArray<{ from: numbe
   return m;
 }
 
-/** Weekly means from employment: €20 a day disregarded (three days at most), 60 % of the balance counted. */
+/** Weekly means from employment: €20 a day disregarded (three days at most), 60% of the balance counted. */
 export function meansFromWork(weeklyEarnings: number, daysWorked: number): number {
   if (weeklyEarnings <= 0) return 0;
   const disregard = JA.dailyDisregard * Math.min(Math.max(0, daysWorked), JA.maxDisregardDays);
@@ -262,7 +262,7 @@ export function statePension(i: PensionInput) {
   const credits = Math.min(Math.max(0, i.credits), SPC.maxCredits);
   const homeCaring = Math.min(Math.max(0, i.homeCaring), SPC.maxHomeCaring, SPC.maxCreditsAndHomeCaring - credits);
   const tcaTotal = i.paid + credits + homeCaring;
-  // gov.ie worked example: 1,817 ÷ 2,080 = 0.8735, i.e. 87.35 %: the ratio is cut at four decimals, not rounded.
+  // gov.ie worked example: 1,817 ÷ 2,080 = 0.8735, i.e. 87.35%: the ratio is cut at four decimals, not rounded.
   const tcaPercent = Math.min(100, Math.floor((tcaTotal / SPC.tcaFull) * 10000 + 1e-9) / 100);
   const tcaRate = r2((tcaPercent / 100) * SPC.max);
   // Yearly average: all paid and credited contributions over the years in insurance, rounded half up.
