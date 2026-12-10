@@ -281,7 +281,7 @@ export const WELFARE_SPECS: Record<string, MiniSpec> = {
     ],
     run: ({ v, m, t }) => {
       const r = helpToBuy(v, m, t);
-      const why = { price: `Price above ${eur(HTB.priceCap)}: not a qualifying home.`, mortgage: `Mortgage at ${pct(r.ltv, 1)} of the price: at least ${pct(HTB.minLtv, 0)} is required.`, cap: 'Capped at €30,000 per property, however many buyers.', tenPercent: 'Limited to 10% of the price.', tax: 'Limited to the income tax and DIRT you paid.' }[r.binding];
+      const why = { price: `Price above ${eur(HTB.priceCap)}: not a qualifying home.`, mortgage: `Mortgage at ${pct(r.ltv, 1)} of the price: at least ${pct(HTB.minLtv, 0)} is required.`, cap: `Capped at ${eur(HTB.max)} per property, however many buyers (applications from 7 October 2026).`, tenPercent: 'Limited to 10% of the price.', tax: 'Limited to the income tax and DIRT you paid.' }[r.binding];
       return { head: ['Help to Buy refund', eur(r.amount)], rows: [['Ceiling', eur(r.limits.cap)], ['10% of the price', eur(r.limits.tenPercent)], ['Your tax over 4 years', eur(r.limits.tax)], ['Loan to value', pct(r.ltv, 1)]], note: why };
     },
   },

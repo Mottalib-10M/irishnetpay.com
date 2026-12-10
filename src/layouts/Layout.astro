@@ -1,5 +1,7 @@
 ---
 import Consent from '../components/Consent.astro';
+import { existsSync } from 'node:fs';
+import { CONTACT_EMAIL } from '../data/site-config';
 import '../styles/global.css';
 
 interface Props {
@@ -12,9 +14,11 @@ const { title, description, canonical } = Astro.props;
 // §11 : la vignette de partage. Son nom suit le chemin de la page, ce que le
 // script og-cards.py de la trame respecte. Sans elle, une page partagée sortait
 // en lien nu (relevé du 2026-09-26).
-const cheminOg = (canonical ?? '/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
-const ogImage = `https://irishnetpay.com/og/${cheminOg || 'accueil'}.png`;
+// Le nom se tire du chemin seul : certaines pages passent une adresse absolue en canonical
+// (« og/https:--irishnetpay.com-salary-50000.png », 404 le 2026-12-10). Sans fichier, l'image de l'accueil.
 const siteUrl = 'https://irishnetpay.com';
+const cheminOg = new URL(canonical ?? Astro.url.pathname, siteUrl).pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
+const ogImage = `${siteUrl}/og/${cheminOg && existsSync(`public/og/${cheminOg}.png`) ? cheminOg : 'accueil'}.png`;
 const pageUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`;
 ---
 
@@ -56,7 +60,7 @@ const pageUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`;
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Take Home Pay Ireland",
+      "name": "IrishNetPay.com",
       "url": "https://irishnetpay.com",
       "logo": "https://irishnetpay.com/favicon.svg",
       "founder": {
@@ -69,7 +73,6 @@ const pageUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`;
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Radif Partners",
-      "jobTitle": "Personal Finance & Taxation Expert",
       "description": "Publisher of calculators and practical guides",
       "url": "https://irishnetpay.com/about/"
     })} />
@@ -171,6 +174,7 @@ const pageUrl = canonical ?? `${siteUrl}${Astro.url.pathname}`;
             <ul class="space-y-2">
               <li><a href="/legal/" class="hover:text-primary">Legal Notice</a></li>
               <li><a href="/privacy/" class="hover:text-primary">Privacy Policy</a></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`} class="hover:text-primary">Contact</a></li>
             </ul>
           </div>
         </div>

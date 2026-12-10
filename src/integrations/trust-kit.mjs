@@ -80,7 +80,7 @@ const pageDeLecture = (html) => {
 
 const AUTHOR = {
   name: 'Radif Partners',
-  jobTitle: 'Éditeur de calculateurs et de guides pratiques',
+  jobTitle: 'Publisher of calculators and practical guides',
   knowsAbout: ['Personal finance', 'Payroll and income tax', 'Social security'],
 };
 
@@ -116,8 +116,9 @@ function enrichJsonLd(html, org, author) {
         n.foundingDate ??= org.foundingDate;
         n.publishingPrinciples ??= org.publishingPrinciples;
       }
+      if (types.includes('Organization')) delete n.jobTitle;   // jobTitle n'existe que sur Person
       if (types.includes('Organization') || (types.includes('Person') && n.name === author.name)) {
-        n.jobTitle ??= author.jobTitle;
+        if (types.includes('Person')) n.jobTitle ??= author.jobTitle;
         n.knowsAbout ??= author.knowsAbout;
       }
       Object.values(n).forEach(walk);
@@ -138,6 +139,9 @@ function deshallow(cwd) {
   if (git(['rev-parse', '--is-shallow-repository'], cwd) !== 'true') return;
   git(['fetch', '--unshallow', '--quiet']) || git(['fetch', '--unshallow', '--quiet'], cwd);
 }
+
+/** Date de chaque page (chemin → AAAA-MM-JJ), remplie au build : le sitemap en tire son lastmod. */
+export const datesParPage = new Map();
 
 export default function trustKit(opts) {
   const localeOf = (path) => {
@@ -172,6 +176,7 @@ export default function trustKit(opts) {
             let html = await readFile(f, 'utf8');
             if (/<meta[^>]+robots[^>]+noindex/i.test(html) || html.includes('data-trust-kit')) continue;
             const path = f.split('/dist')[1]?.replace(/index\.html$/, '') || '/';
+            datesParPage.set(path, date);
             const { t, lang, about, method } = localeOf(path);
             const dateTexte = dateLisible(date, lang);
             const top = !pageDeLecture(html) ? "" : `<p data-trust-kit class="trust-top" style="margin:0 0 0.5rem;font-size:0.8125rem;opacity:0.8">`

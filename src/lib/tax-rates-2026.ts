@@ -93,8 +93,8 @@ export const EMPLOYER_PRSI_WEEKLY_THRESHOLD = 552;
 /** National minimum wage (per hour) 2026 */
 export const MINIMUM_WAGE_HOURLY = 14.15;
 
-/** Living wage (per hour) 2026 */
-export const LIVING_WAGE_HOURLY = 14.80;
+/** Living wage (per hour) 2026/27, Living Wage Technical Group, livingwage.ie (read 2026-12-10) */
+export const LIVING_WAGE_HOURLY = 16.00;
 
 // --- 2027 (Budget 2027, 6 October 2026) ---
 /**

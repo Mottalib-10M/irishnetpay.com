@@ -49,13 +49,22 @@ const otherScenarios = taxScenarios.filter((s) => s.slug !== scenario.slug);
    cotisation retraite de départ est le plus bas des plafonds par âge (15%, moins de 30 ans). */
 const STATUS: Record<string, FilingStatus> = { 'married-one-income': 'married_one_income', 'married-two-incomes': 'married_two_incomes', 'single-parent': 'single_parent' };
 const PENSION = 15;
+// Une description par situation, 150-160 caractères (le libellé collé donnait « a first job in ireland in Ireland »).
+const DESCRIPTIONS: Record<string, string> = {
+  'single-paye': 'Take-home pay for a single PAYE employee in Ireland in 2026: personal and PAYE credits, the €44,000 cut-off point, USC, PRSI and the net pay each month.',
+  'married-one-income': 'Take-home pay for a married couple on one income in Ireland in 2026: joint credits, the €53,000 cut-off point, USC and PRSI, and the net pay each month.',
+  'married-two-incomes': 'Take-home pay for a married couple with two incomes in Ireland in 2026: joint credits, a joint band of up to €88,000, USC, PRSI and the net pay each month.',
+  'single-parent': 'Take-home pay for a single parent in Ireland in 2026: the Single Person Child Carer Credit, the €48,000 cut-off point, USC, PRSI and the monthly net pay.',
+  'pension-contributor': 'Take-home pay in Ireland in 2026 when you pay into a pension: tax relief at 20% or 40%, the age-based limits, USC and PRSI, and the net pay each month.',
+  'first-job': 'Take-home pay in your first job in Ireland in 2026: emergency tax, getting your credits, the €44,000 cut-off point, USC, PRSI and the net pay each month.',
+};
 import { faqsSituation } from '../lib/faq-complement';
 import PayBreakdown from '../components/PayBreakdown.astro';
 ---
 
 <Layout
   title={`${scenario.label}: Take-Home Pay in Ireland 2026`}
-  description={`Take-home pay for a ${scenario.label.toLowerCase()} in Ireland for 2026: the tax credits that apply, the cut-off point, and what actually lands in the account each month.`}
+  description={DESCRIPTIONS[scenario.slug]}
   canonical={pageUrl}
 >
   <div class="space-y-10">

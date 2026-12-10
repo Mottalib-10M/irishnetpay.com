@@ -2,40 +2,40 @@
 import Layout from '../../layouts/Layout.astro';
 import ClampLines from '../../components/ClampLines.astro';
 
-// Tous les chiffres viennent du Central Statistics Office, jeu EHQ03
-// (Average Earnings, Hours Worked, Employment and Labour Costs), trimestre
-// 2026Q2, releve le 2026-09-26 par l'API publique du CSO. Rien n'est estime
-// ni arrondi a l'avantage d'une conclusion : l'equivalent annuel est
-// simplement le montant hebdomadaire multiplie par 52, et la page le dit.
+// Tous les chiffres viennent du Central Statistics Office, jeu EHQ53
+// (Average Earnings, Hours Worked, Employment and Labour Costs, NACE Rev. 2.1),
+// trimestre 2026Q2 definitif publie le 2026-12-07, releve le 2026-12-10 par
+// l'API publique du CSO (PxStat). Rien n'est estime ni arrondi a l'avantage
+// d'une conclusion : l'equivalent annuel est le montant hebdomadaire x 52.
 const TRIMESTRE = '2026Q2';
-const RELEVE = '26 September 2026';
-const HEBDO = 1046.88;
-const HORAIRE = 31.96;
-const HEURES = 32.8;
+const RELEVE = '10 December 2026';
+const HEBDO = 1042.11;
+const HORAIRE = 31.87;
+const HEURES = 32.7;
 const ANNUEL = Math.round(HEBDO * 52);
 
 const secteurs = [
-  { nom: 'Information and communication', hebdo: 1730.61 },
-  { nom: 'Financial and insurance activities', hebdo: 1556.66 },
-  { nom: 'Professional, scientific and technical activities', hebdo: 1294.65 },
-  { nom: 'Public administration and defence', hebdo: 1256.79 },
-  { nom: 'Electricity, water supply and waste management', hebdo: 1222.55 },
-  { nom: 'Manufacturing', hebdo: 1165.43 },
-  { nom: 'Construction', hebdo: 1089.21 },
-  { nom: 'Real estate activities', hebdo: 896.21 },
-  { nom: 'Administrative and support service activities', hebdo: 838.79 },
-  { nom: 'Wholesale and retail trade', hebdo: 775.71 },
-  { nom: 'Arts, entertainment and recreation', hebdo: 684.00 },
-  { nom: 'Other service activities', hebdo: 666.31 },
-  { nom: 'Accommodation and food service activities', hebdo: 506.78 },
+  { nom: 'Information and communication', hebdo: 1726.20 },
+  { nom: 'Financial and insurance activities', hebdo: 1560.07 },
+  { nom: 'Professional, scientific and technical activities', hebdo: 1269.29 },
+  { nom: 'Electricity, water supply and waste management', hebdo: 1254.81 },
+  { nom: 'Public administration and defence', hebdo: 1248.52 },
+  { nom: 'Manufacturing', hebdo: 1150.55 },
+  { nom: 'Construction', hebdo: 1091.50 },
+  { nom: 'Real estate activities', hebdo: 962.97 },
+  { nom: 'Administrative and support service activities', hebdo: 815.80 },
+  { nom: 'Wholesale and retail trade', hebdo: 756.81 },
+  { nom: 'Arts, sports and recreation', hebdo: 731.43 },
+  { nom: 'Other service activities', hebdo: 706.77 },
+  { nom: 'Accommodation and food service activities', hebdo: 500.18 },
 ];
-// Meme jeu CSO, deuxieme trimestre de chaque annee : comparer le meme
-// trimestre evite le biais saisonnier des primes.
+// Meme jeu CSO (EHQ53, serie revisee en NACE Rev. 2.1), deuxieme trimestre de
+// chaque annee : comparer le meme trimestre evite le biais saisonnier des primes.
 const serie = [
-  { an: 2019, hebdo: 771.39 }, { an: 2020, hebdo: 817.34 },
-  { an: 2021, hebdo: 851.14 }, { an: 2022, hebdo: 873.32 },
-  { an: 2023, hebdo: 912.12 }, { an: 2024, hebdo: 964.54 },
-  { an: 2025, hebdo: 1007.58 }, { an: 2026, hebdo: 1046.88 },
+  { an: 2019, hebdo: 771.34 }, { an: 2020, hebdo: 817.35 },
+  { an: 2021, hebdo: 851.15 }, { an: 2022, hebdo: 873.50 },
+  { an: 2023, hebdo: 912.12 }, { an: 2024, hebdo: 964.53 },
+  { an: 2025, hebdo: 1007.58 }, { an: 2026, hebdo: HEBDO },
 ];
 const faqs = [
   {
@@ -71,7 +71,7 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 
 <Layout
   title="Average Salary in Ireland 2026: What the CSO Data Shows"
-  description="Average weekly earnings reached €1,046.88 in the second quarter of 2026. What that means annually, how it splits by sector, and why the average misleads."
+  description="Average weekly earnings reached €1,042.11 in the second quarter of 2026. What that means annually, how it splits by sector, and why the average misleads."
 >
   <header data-bandeau>
     <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-3">
@@ -152,8 +152,8 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
     </table>
 
     <p>
-      Information and communication sits at &euro;{euro(1730.61)} a week, accommodation and food
-      service at &euro;{euro(506.78)}. That is a ratio of more than three to one between the highest
+      Information and communication sits at &euro;{euro(secteurs[0].hebdo)} a week, accommodation and food
+      service at &euro;{euro(secteurs[secteurs.length - 1].hebdo)}. That is a ratio of more than three to one between the highest
       and lowest sectors published. Someone working in hospitality and someone working in software
       are both included in the &euro;{euro(HEBDO)} national average, and neither would recognise it as
       describing their pay.
@@ -189,8 +189,8 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
     </table>
 
     <p>
-      Average weekly earnings rose from &euro;{euro(771.39)} in 2019Q2 to &euro;{euro(HEBDO)} in
-      {TRIMESTRE}, an increase of {(100 * (HEBDO - 771.39) / 771.39).toFixed(1)} per cent across seven
+      Average weekly earnings rose from &euro;{euro(serie[0].hebdo)} in 2019Q2 to &euro;{euro(HEBDO)} in
+      {TRIMESTRE}, an increase of {(100 * (HEBDO - serie[0].hebdo) / serie[0].hebdo).toFixed(1)} per cent across seven
       years. That is the nominal change: it says nothing about what those euros buy. Comparing it with
       consumer price inflation over the same period is the only way to tell whether pay has kept pace,
       and that comparison is outside what this dataset supports.
@@ -246,9 +246,9 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 
     <p>
       Every number on this page comes from the Central Statistics Office release
-      <em>Average Earnings, Hours Worked, Employment and Labour Costs</em>, dataset EHQ03, for
+      <em>Average Earnings, Hours Worked, Employment and Labour Costs</em>, dataset EHQ53, for
       {TRIMESTRE}, retrieved from the CSO public data API on {RELEVE}. Sector figures are for all
-      employees within each NACE Rev. 2 sector.
+      employees within each NACE Rev. 2.1 sector (the classification the CSO uses from 2026Q1; earlier quarters are restated on the same basis). The preliminary figure for 2026Q3, published on 7 December 2026, is &euro;1,032.46 a week; this page keeps the final second-quarter figure so that the series compares the same quarter every year.
     </p>
     <p>
       Annual equivalents are our own arithmetic, weekly earnings multiplied by fifty-two, and are

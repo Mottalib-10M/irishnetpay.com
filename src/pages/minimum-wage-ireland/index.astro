@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ClampLines from '../../components/ClampLines.astro';
 import { calculateSalary } from '../../lib/engine';
-import { MINIMUM_WAGE_HOURLY, LIVING_WAGE_HOURLY } from '../../lib/tax-rates-2026';
+import { MINIMUM_WAGE_HOURLY, LIVING_WAGE_HOURLY, RATES_2027 } from '../../lib/tax-rates-2026';
 
 // Les montants nets viennent du moteur du site, jamais d'un calcul a part :
 // une page qui annoncerait un net different de celui que le calculateur
@@ -46,8 +46,8 @@ const faqs = [
 const eur = (n: number) => Math.round(n).toLocaleString('en-IE');
 const eur2 = (n: number) => n.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-// Les taux reduits sont exprimes en pourcentage du taux plein par la
-// legislation, pas en montants fixes : ils suivent donc automatiquement.
+// Taux reduits ecrits tels que publies (Citizens Information, relu le 2026-12-10) :
+// les recalculer donnait 9,90 au lieu de 9,91 (14,15 x 0,7 = 9,905 arrondi en virgule flottante).
 // Le taux en vigueur au premier semestre de chaque annee, publie par Eurostat
 // en montant mensuel et ramene a l'heure par la formule officielle
 // (mensuel x 12 / 52 / 39). La serie reproduit exactement les taux connus,
@@ -59,10 +59,10 @@ const historique = [
 ];
 
 const reduits = [
-  { age: 'Aged 20 and over', part: 1.00, libelle: 'Full rate' },
-  { age: 'Aged 19', part: 0.90, libelle: '90% of the full rate' },
-  { age: 'Aged 18', part: 0.80, libelle: '80% of the full rate' },
-  { age: 'Under 18', part: 0.70, libelle: '70% of the full rate' },
+  { age: 'Aged 20 and over', taux: MINIMUM_WAGE_HOURLY, libelle: 'Full rate' },
+  { age: 'Aged 19', taux: 12.74, libelle: '90% of the full rate' },
+  { age: 'Aged 18', taux: 11.32, libelle: '80% of the full rate' },
+  { age: 'Under 18', taux: 9.91, libelle: '70% of the full rate' },
 ];
 import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 ---
@@ -111,8 +111,8 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
           <tr>
             <td>{r.age}</td>
             <td>{r.libelle}</td>
-            <td>&euro;{eur2(Math.round(MINIMUM_WAGE_HOURLY * r.part * 100) / 100)}</td>
-            <td>&euro;{eur(brut(Math.round(MINIMUM_WAGE_HOURLY * r.part * 100) / 100))}</td>
+            <td>&euro;{eur2(r.taux)}</td>
+            <td>&euro;{eur(brut(r.taux))}</td>
           </tr>
         ))}
       </tbody>
@@ -120,8 +120,21 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
 
     <p>
       The reduced rates are set in law as percentages of the full rate rather than as fixed amounts,
-      so they move automatically whenever the headline rate changes. Annual equivalents assume a
+      so they move whenever the headline rate changes; the hourly amounts above are those published by
+      <a href="https://www.citizensinformation.ie/en/employment/employment-rights-and-conditions/pay-and-employment/minimum-wage/" target="_blank" rel="noopener noreferrer">Citizens Information</a>. Annual equivalents assume a
       thirty-nine hour week across fifty-two weeks and are our own arithmetic, not an official figure.
+    </p>
+
+    <h2>From 1 January 2027: &euro;{eur2(RATES_2027.MINIMUM_WAGE_HOURLY)} an hour</h2>
+
+    <p>
+      The national minimum wage for employees aged twenty and over rises to
+      <strong>&euro;{eur2(RATES_2027.MINIMUM_WAGE_HOURLY)}</strong> an hour on 1 January 2027, under
+      <a href="https://www.irishstatutebook.ie/eli/2026/si/533/made/en/print" target="_blank" rel="noopener noreferrer">S.I. No. 533 of 2026</a>,
+      the National Minimum Wage Order signed on 15 October 2026. That is
+      &euro;{eur(brut(RATES_2027.MINIMUM_WAGE_HOURLY))} a year on a thirty-nine hour week. The figures
+      on this page stay on the 2026 rate until then; the net pay under the 2027 tax rules is on the
+      <a href="/tax-rates-2027/">Tax Rates 2027</a> page.
     </p>
 
     <h2>What the minimum wage leaves after deductions</h2>
@@ -141,9 +154,14 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
     <p>
       The difference between the two is &euro;{eur(brut(LIVING_WAGE_HOURLY) - brut(MINIMUM_WAGE_HOURLY))}
       a year gross, but only
-      &euro;{eur(living.netAnnual - minimum.netAnnual)} after deductions. Roughly a quarter of the
-      gross gap disappears into tax, USC and PRSI, which is worth knowing before treating the two
+      &euro;{eur(living.netAnnual - minimum.netAnnual)} after deductions. About
+      {Math.round(100 * (1 - (living.netAnnual - minimum.netAnnual) / (brut(LIVING_WAGE_HOURLY) - brut(MINIMUM_WAGE_HOURLY))))}%
+      of the gross gap disappears into tax, USC and PRSI, which is worth knowing before treating the two
       hourly rates as directly comparable measures of living standards.
+    </p>
+    <p>
+      The living wage used here is &euro;{eur2(LIVING_WAGE_HOURLY)} an hour, the 2026/27 figure
+      published by the <a href="https://www.livingwage.ie/documents/2026-documents.html" target="_blank" rel="noopener noreferrer">Living Wage Technical Group</a>.
     </p>
     <p>
       At this level of income the income tax bill is small, because tax credits reduce it directly

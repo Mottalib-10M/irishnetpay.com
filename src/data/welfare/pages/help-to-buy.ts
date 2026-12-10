@@ -14,11 +14,11 @@ const ex = helpToBuy(380_000, 300_000, 45_000);
 export const page: WelfarePage = {
   path: '/help-to-buy-ireland/',
   nav: 'Help to Buy',
-  card: 'The refund on a first new home: the €30,000 cap, 10% of the price and four years of tax.',
+  card: `The refund on a first new home: the ${e(HTB.max)} cap, 10% of the price and four years of tax.`,
   title: 'Help to Buy Ireland 2026: €30,000 Refund Calculator',
   description: `Help to Buy Ireland 2026: the lesser of ${e(HTB.max)}, ${p(HTB.priceShare)} of a new home's price (max price ${e(HTB.priceCap)}) and your income tax and DIRT over 4 years. Free calculator.`,
   h1: 'Help to Buy in 2026: how much of your tax comes back',
-  citable: `Help to Buy is a Revenue refund of income tax and Deposit Interest Retention Tax paid over the four tax years before you apply, for a first-time buyer of a newly built home or a self-build. Under the enhanced scheme, extended to ${date(HTB.endDate)}, the refund is the lowest of three figures: ${e(HTB.max)}, ${p(HTB.priceShare)} of the purchase price or approved valuation, and the income tax and DIRT you actually paid in those four years. USC and PRSI do not count. The home must cost ${e(HTB.priceCap)} or less, the mortgage from a qualifying lender must be at least ${p(HTB.minLtv)} of the price, and you must live in it as your main home for ${HTB.residenceYears} years. The refund is paid to the Revenue-approved developer as part of the deposit, or into the mortgage account for a self-build. A couple buying a ${e(380000)} home with a ${e(300000)} mortgage, who paid ${e(45000)} in income tax over four years, gets ${e(ex.amount)}.`,
+  citable: `Help to Buy is a Revenue refund of income tax and Deposit Interest Retention Tax paid over the four tax years before you apply, for a first-time buyer of a newly built home or a self-build. For applications from ${date(HTB.maxFrom)} to ${date(HTB.endDate)}, the refund is the lowest of three figures: ${e(HTB.max)} (it was ${e(HTB.previousMax)} for applications up to 6 October 2026), ${p(HTB.priceShare)} of the purchase price or approved valuation, and the income tax and DIRT you actually paid in those four years. USC and PRSI do not count. The home must cost ${e(HTB.priceCap)} or less, the mortgage from a qualifying lender must be at least ${p(HTB.minLtv)} of the price, and you must live in it as your main home for ${HTB.residenceYears} years. The refund is paid to the Revenue-approved developer as part of the deposit, or into the mortgage account for a self-build. A couple buying a ${e(380000)} home with a ${e(300000)} mortgage, who paid ${e(45000)} in income tax over four years, gets ${e(ex.amount)}.`,
   sim: 'htb',
   simHref: '/stamp-duty-ireland/',
   tool: true,
@@ -27,10 +27,10 @@ export const page: WelfarePage = {
       h2: 'The three limits, and which one applies to you',
       html: `<p>The refund is never more than the smallest of the three amounts below. Most couples buying in the €300,000 to €500,000 range hit the ${e(HTB.max)} ceiling; a single buyer early in their career is usually limited by the tax they have paid; a cheaper home is limited by the ${p(HTB.priceShare)} rule.</p>
 ${table(['Limit', 'Amount'], [
-  ['Ceiling per property, however many buyers', e(HTB.max)],
+  ['Ceiling per property, however many buyers', `${e(HTB.max)} (${e(HTB.previousMax)} for applications up to 6 October 2026)`],
   ['Share of the purchase price or approved valuation', p(HTB.priceShare)],
   ['Your tax', `Income tax and DIRT paid in the ${HTB.taxYears} tax years before the application`],
-], 'Help to Buy, enhanced relief')}
+], 'Help to Buy, further enhanced relief')}
 ${table(['Case', 'Price', 'Mortgage', 'Tax over 4 years', 'Refund'], cases.map(([label, price, mortgage, tax]) => { const r = helpToBuy(price, mortgage, tax); return [label, e(price), e(mortgage), e(tax), r.amount ? e(r.amount) : `Nil (${p(r.ltv)} mortgage)`]; }), 'Help to Buy, worked cases')}
 <p>The last case shows a trap: a ${e(400000)} home bought with a ${e(260000)} mortgage is financed at ${p(260000 / 400000)}, below the ${p(HTB.minLtv)} floor, and gets nothing at all, however much tax the buyers paid. A larger deposit can cost the whole refund.</p>`,
     },
@@ -60,7 +60,7 @@ ${table(['Case', 'Price', 'Mortgage', 'Tax over 4 years', 'Refund'], cases.map((
     },
     {
       h2: 'Applying',
-      html: `<p>The process runs online through Revenue myAccount (or ROS) in three stages. The application checks your tax compliance and gives an application number, an access code and the maximum you could get from your tax record; buyers named together on the mortgage apply as a group. The claim follows, with the loan offer and the signed contract (or, for a self-build, proof of the first drawdown and the lender's valuation). The developer or the solicitor then verifies it. The scheme is open for contracts signed, or first drawdowns made, from 23 July 2020 to ${date(HTB.endDate)} under the enhanced rules. The refund goes to the approved developer, counting towards the deposit, or for a self-build into a bank account held with the mortgage lender.</p>`,
+      html: `<p>The process runs online through Revenue myAccount (or ROS) in three stages. The application checks your tax compliance and gives an application number, an access code and the maximum you could get from your tax record; buyers named together on the mortgage apply as a group. The claim follows, with the loan offer and the signed contract (or, for a self-build, proof of the first drawdown and the lender's valuation). The developer or the solicitor then verifies it. The scheme is open for contracts signed, or first drawdowns made, from 23 July 2020 to 6 October 2026 under the enhanced rules (ceiling ${e(HTB.previousMax)}), and from ${date(HTB.maxFrom)} to ${date(HTB.endDate)} under the further enhanced rules announced in Budget 2027 (ceiling ${e(HTB.max)}). The refund goes to the approved developer, counting towards the deposit, or for a self-build into a bank account held with the mortgage lender.</p>`,
     },
   ],
   faqs: [
@@ -70,7 +70,7 @@ ${table(['Case', 'Price', 'Mortgage', 'Tax over 4 years', 'Refund'], cases.map((
     { q: 'Why do I need a 70% mortgage?', a: `It is a condition of the scheme: the loan from a qualifying lender must be at least ${p(HTB.minLtv)} of the purchase value or approved valuation. A buyer who puts down a larger deposit and borrows less loses the refund entirely. First Home Scheme shared equity does not count towards the ${p(HTB.minLtv)}.` },
     { q: 'Does USC count towards Help to Buy?', a: 'No. Only income tax and Deposit Interest Retention Tax paid in the four tax years before the application are refundable. Universal Social Charge and PRSI, although deducted from the same payslip, are left out, as is any tax already refunded for those years. Check the income tax line, not total deductions.' },
     { q: 'What happens if I sell within five years?', a: `You must live in the home as your main residence for ${HTB.residenceYears} years after buying or building it. If you do not live there for that minimum period, Revenue can claw back the refund. It can also do so if you were not entitled to it, or if the purchase or the build is never completed.` },
-    { q: 'Is Help to Buy still available in 2026?', a: `Yes. The enhanced scheme, with its ${e(HTB.max)} maximum, applies to contracts signed or first self-build drawdowns made up to ${date(HTB.endDate)}, according to Revenue's pages published on 1 January 2026. Applications are made through Revenue myAccount, and the developer must be on Revenue's approved list.` },
+    { q: 'Is Help to Buy still available in 2026?', a: `Yes. Budget 2027 raised the maximum from ${e(HTB.previousMax)} to ${e(HTB.max)} with immediate effect: Revenue applies ${e(HTB.max)} to applications from ${date(HTB.maxFrom)} to ${date(HTB.endDate)}, and ${e(HTB.previousMax)} to those made between 23 July 2020 and 6 October 2026. Applications go through Revenue myAccount, with a developer on Revenue's approved list.` },
   ],
   sources: ['revHtbAmount', 'revHtbWho', 'revHtbProperty', 'revHtbApply', 'revHtbClawback', 'revHtbTdm', 'tca'],
   related: ['/stamp-duty-ireland/', '/guides/tax-credits-ireland/', '/', '/social-welfare/'],

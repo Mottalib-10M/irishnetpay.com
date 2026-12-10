@@ -37,12 +37,12 @@ export const SOURCES = {
   ciSp: { url: 'https://www.citizensinformation.ie/en/social-welfare/older-and-retired-people/state-pension-contributory/', label: 'Citizens Information, State Pension (Contributory) (page edited 23 September 2026)', read: '2026-10-05' },
   govSpCalc: { url: 'https://www.gov.ie/en/department-of-social-protection/publications/how-to-calculate-your-state-pension-contributory-rate/', label: 'gov.ie, How to calculate your State Pension (Contributory) rate', read: '2026-10-05' },
   govSp: { url: 'https://www.gov.ie/en/department-of-social-protection/services/state-pension-contributory/', label: 'gov.ie, State Pension (Contributory)', read: '2026-10-05' },
-  revSdRates: { url: 'https://www.revenue.ie/en/property/stamp-duty/property/stamp-duty-property/rates.aspx', label: 'Revenue, Stamp Duty rates on property (published 22 October 2025)', read: '2026-10-05' },
+  revSdRates: { url: 'https://www.revenue.ie/en/property/stamp-duty/residential-property/rates.aspx', label: 'Revenue, Stamp Duty rates on residential property (published 25 November 2026)', read: '2026-12-10' },
   revSdVat: { url: 'https://www.revenue.ie/en/property/stamp-duty/consideration/vat-exclusive-consideration.aspx', label: 'Revenue, VAT-exclusive consideration (published 13 July 2026)', read: '2026-10-05' },
-  revSdLate: { url: 'https://www.revenue.ie/en/property/stamp-duty/paying-the-duty/late-filing-and-paying.aspx', label: 'Revenue, What happens if you file and pay Stamp Duty late', read: '2026-10-05' },
-  revSdRes: { url: 'https://www.revenue.ie/en/property/stamp-duty/property/stamp-duty-property/residential-property.aspx', label: 'Revenue, What is residential property for Stamp Duty', read: '2026-10-05' },
+  revSdLate: { url: 'https://www.revenue.ie/en/property/stamp-duty/filing-paying/late-filing-and-paying.aspx', label: 'Revenue, What happens if you file and pay Stamp Duty late (published 7 October 2025)', read: '2026-12-10' },
+  revSdRes: { url: 'https://www.revenue.ie/en/property/stamp-duty/residential-property/index.aspx', label: 'Revenue, What is residential property for Stamp Duty (published 2 October 2025)', read: '2026-12-10' },
   sdca: { url: 'https://www.irishstatutebook.ie/eli/1999/act/31/enacted/en/html', label: 'Stamp Duties Consolidation Act 1999 (irishstatutebook.ie)', read: '2026-10-05' },
-  revHtbAmount: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/how-much-can-you-claim.aspx', label: 'Revenue, Help to Buy: how much can you claim (published 1 January 2026)', read: '2026-10-05' },
+  revHtbAmount: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/how-much-can-you-claim.aspx', label: 'Revenue, Help to Buy: how much can you claim (published 1 January 2026, €35,000 from 7 October 2026)', read: '2026-12-10' },
   revHtbWho: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/who-can-claim-htb.aspx', label: 'Revenue, Help to Buy: who can claim (published 1 January 2026)', read: '2026-10-05' },
   revHtbProperty: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/what-type-of-property-qualifies.aspx', label: 'Revenue, Help to Buy: what is a qualifying property (published 1 January 2026)', read: '2026-10-05' },
   revHtbApply: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/how-do-you-apply-for-help-to-buy-htb.aspx', label: 'Revenue, How do you apply for Help to Buy', read: '2026-10-05' },
@@ -223,9 +223,12 @@ export const STAMP_DUTY = {
   dailyInterest: 0.000219,
 } as const;
 
-/** Help to Buy, enhanced relief (Revenue, pages published 1 January 2026). */
+/** Help to Buy, further enhanced relief: €35,000 for applications from 7 October 2026 to 31 December 2029;
+ * €30,000 for those between 23 July 2020 and 6 October 2026 (Revenue, how much can you claim, read 2026-12-10). */
 export const HTB = {
-  max: 30_000,
+  max: 35_000,
+  maxFrom: '2026-10-07',
+  previousMax: 30_000,
   priceShare: 0.1,
   priceCap: 500_000,
   minLtv: 0.7,

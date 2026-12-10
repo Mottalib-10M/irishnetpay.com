@@ -221,14 +221,16 @@ describe('Stamp Duty (residential)', () => {
 });
 
 describe('Help to Buy', () => {
-  it('the lesser of €30,000, 10 % of the price and four years of tax', () => {
-    expect(helpToBuy(400_000, 320_000, 50_000).amount).toBe(30_000);
+  it('the lesser of €35,000, 10 % of the price and four years of tax', () => {
+    expect(helpToBuy(400_000, 320_000, 50_000).amount).toBe(35_000);
+    expect(helpToBuy(400_000, 320_000, 40_000).amount).toBe(35_000);
+    expect(helpToBuy(380_000, 300_000, 45_000).amount).toBe(35_000);
     expect(helpToBuy(250_000, 200_000, 50_000).amount).toBe(25_000);
     expect(helpToBuy(400_000, 320_000, 18_000).amount).toBe(18_000);
   });
   it('nothing above €500,000 or with a mortgage under 70 %', () => {
     expect(helpToBuy(500_001, 400_000, 50_000).amount).toBe(0);
-    expect(helpToBuy(500_000, 350_000, 50_000).amount).toBe(30_000);
+    expect(helpToBuy(500_000, 350_000, 50_000).amount).toBe(35_000);
     expect(helpToBuy(400_000, 279_000, 50_000).amount).toBe(0);
   });
 });
