@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, date, table } from '../fmt';
 import { CA, CHILD_SUPPORT } from '../../../lib/welfare-2026';
 import { carersAllowance, carerCapitalMeans } from '../../../lib/welfare-engine';
@@ -61,6 +62,7 @@ export const page: WelfarePage = {
       html: `<p>You must be aged 18 or over and provide full-time care and attention: at least ${CA.minCareHours} hours a week over five to seven days. The person cared for, if aged 16 or over, must be so incapacitated that they need full-time care and attention for at least twelve months, which the Department assesses on medical evidence. You can work, study, train or volunteer for up to ${n(CA.maxWorkHours)} hours a week outside the home and still qualify, as long as the person is cared for while you are away.</p>
 <p>Carer's Allowance is taxable, but often no tax arises when it is the only income. If the carer dies, a spouse or civil partner already on their own welfare payment can keep the allowance for six weeks. Apply on MyWelfare.ie or on form CR1, one form for each person you care for.</p>`,
     },
+    section2027('carers-allowance'),
   ],
   faqs: [
     { q: "How much is Carer's Allowance in 2026?", a: `Up to ${e(CA.under66.one)} a week for a carer under 66 caring for one person, ${e(CA.under66.twoOrMore)} for two or more. From 66 it is ${e(CA.over66.one)} or ${e(CA.over66.twoOrMore)}. Children add ${e(CHILD_SUPPORT.under12)} or ${e(CHILD_SUPPORT.over12)} each, halved for a carer living with a partner. Means above ${e(CA.fullRateMeans, 2)} a week reduce the rate.` },
@@ -70,6 +72,6 @@ export const page: WelfarePage = {
     { q: 'Can I get Carer’s Allowance with a State Pension?', a: 'Yes, at half rate. Someone already receiving another social welfare payment, such as the State Pension, Jobseeker’s Allowance or Illness Benefit, can usually keep it and get half-rate Carer’s Allowance in addition. No Child Support Payment is paid with the half rate. The Carer’s Support Grant is still paid each June.' },
     { q: 'Is Carer’s Allowance taxable?', a: 'Yes, it is taxable income, but tax often does not arise when it is the carer’s only income, because the personal tax credits cover it. When the carer or their spouse also earns, Revenue collects the tax by reducing the tax credits applied to the salary, so the tax shows on the payslip rather than on the allowance.' },
   ],
-  sources: ['sw19', 'ciCa', 'govCa', 'swca'],
+  sources: ['sw19', 'ciCa', 'govCa', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/state-pension/', '/social-welfare/illness-benefit/', '/guides/tax-credits-ireland/'],
 };

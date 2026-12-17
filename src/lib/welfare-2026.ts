@@ -48,6 +48,7 @@ export const SOURCES = {
   revHtbApply: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/how-do-you-apply-for-help-to-buy-htb.aspx', label: 'Revenue, How do you apply for Help to Buy', read: '2026-10-05' },
   revHtbClawback: { url: 'https://www.revenue.ie/en/property/help-to-buy-incentive/can-revenue-claw-back-a-refund.aspx', label: 'Revenue, Can Revenue claw back a Help to Buy refund (published 1 January 2026)', read: '2026-10-05' },
   revHtbTdm: { url: 'https://www.revenue.ie/en/tax-professionals/tdm-wm/income-tax-capital-gains-tax-corporation-tax/part-15/15-01-46.pdf', label: 'Revenue, Tax and Duty Manual Part 15-01-46, Help to Buy', read: '2026-10-05' },
+  ciRates2027: { url: 'https://www.citizensinformation.ie/en/money-and-tax/budgets/social-welfare-rates-announced-in-budget-2027/', label: 'Citizens Information, Social welfare rates 2027 (page edited 7 October 2026)', read: '2026-12-17' },
   tca: { url: 'https://www.irishstatutebook.ie/eli/1997/act/39/enacted/en/html', label: 'Taxes Consolidation Act 1997, section 477C (irishstatutebook.ie)', read: '2026-10-05' },
 } satisfies Record<string, Source>;
 export type SourceKey = keyof typeof SOURCES;

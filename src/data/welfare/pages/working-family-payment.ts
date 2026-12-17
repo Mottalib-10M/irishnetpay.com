@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, p, table } from '../fmt';
 import { WFP, JA } from '../../../lib/welfare-2026';
 import { workingFamilyPayment, wfpIncomeFromGross } from '../../../lib/welfare-engine';
@@ -43,6 +44,7 @@ export const page: WelfarePage = {
 <p>WFP cannot be paid with Jobseeker's Benefit, Jobseeker's Allowance, Farm Assist, the Part-Time Job Incentive or a place on Community Employment. If your partner is on one of those, you can still claim, but their payment then counts as family income and the increase they were getting for you stops. WFP continues for up to 6 weeks of Illness Benefit, and alongside Maternity, Paternity, Adoptive and Parent's Benefit.</p>
 <p>The award lasts ${WFP.weeks} weeks. A fall in pay does not increase it, though you can close the claim and reapply on the lower income; a new child, or the end of One-Parent Family Payment, triggers a review. Renew within 4 weeks of the end date so the new award follows on. Since 1 January 2026, people on WFP are treated as meeting the Fuel Allowance means test, and the allowance is paid with WFP.</p>`,
     },
+    section2027('working-family-payment'),
   ],
   faqs: [
     { q: 'What is the income limit for Working Family Payment with 2 children?', a: `${e(L[1])} a week from 1 January 2026, measured after income tax, PRSI, USC and pension contributions. With one child it is ${e(L[0])}, with three ${e(L[2])}. If your family income is below the limit, you get ${p(WFP.rate)} of the difference, with a minimum of ${e(WFP.minimum)} a week.` },
@@ -52,6 +54,6 @@ export const page: WelfarePage = {
     { q: 'Does WFP go up if my pay drops?', a: `Not automatically. The rate is fixed for ${WFP.weeks} weeks from the award. If your earnings fall, you can ask the WFP section to close the claim and apply again on the new, lower income. A new child joining the family, by contrast, leads to a review of the current award without a fresh claim.` },
     { q: 'Is Working Family Payment taxable?', a: 'No, WFP is paid tax-free, and it is not counted as income in the means test for a medical card. Recipients may also qualify for the Back to School Clothing and Footwear Allowance, and since January 2026 they are treated as passing the Fuel Allowance means test.' },
   ],
-  sources: ['sw19', 'ciWfp', 'govWfp', 'swca'],
+  sources: ['sw19', 'ciWfp', 'govWfp', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/jobseekers-allowance/', '/social-welfare/maternity-benefit/', '/minimum-wage-ireland/', '/'],
 };

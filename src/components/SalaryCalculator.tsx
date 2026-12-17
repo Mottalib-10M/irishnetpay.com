@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef } from 'react';
 import StickyResult from './calc/StickyResult';
-import { calculateSalary, type SalaryResult } from '../lib/engine';
-import { type FilingStatus, TAX_CREDITS } from '../lib/tax-rates-2026';
+import { calculateSalary, type SalaryResult, type TaxYear } from '../lib/engine';
+import { type FilingStatus, TAX_CREDITS, RATES_2027 } from '../lib/tax-rates-2026';
 
 function fmt(n: number): string {
   // Entiers a l'ecran, decimales dans les calculs.
@@ -27,6 +27,8 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
   const [spouseText, setSpouseText] = useState('');
   // Marié, un revenu : crédit Home Carer seulement si le conjoint au foyer s'occupe d'une personne à charge.
   const [homeCarer, setHomeCarer] = useState(false);
+  // Année d'imposition : 2026 par défaut, 2027 selon le Finance (No. 2) Bill 2026 (campagne 2027 bis).
+  const [year, setYear] = useState<TaxYear>(2026);
 
   // Le champ qu'on remplit garde son texte brut ; les autres affichent les
   // milliers separes par la virgule anglaise.
@@ -50,8 +52,8 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
   const spouseIncome = spouseText.trim() === '' ? undefined : nombre(spouseText.replace(/,/g, ''));
 
   const result: SalaryResult = useMemo(() => {
-    return calculateSalary({ grossAnnual, filingStatus, pensionRate: pensionRate / 100, additionalCredits, spouseIncome, homeCarer });
-  }, [grossAnnual, filingStatus, pensionRate, additionalCredits, spouseIncome, homeCarer]);
+    return calculateSalary({ grossAnnual, filingStatus, pensionRate: pensionRate / 100, additionalCredits, spouseIncome, homeCarer, year });
+  }, [grossAnnual, filingStatus, pensionRate, additionalCredits, spouseIncome, homeCarer, year]);
 
   // Premier écran (RECETTE §5, 2026-10-11) : sur ordinateur, les champs à gauche et le
   // résultat à droite ; le détail mensuel et annuel suit en dessous, sur toute la largeur.
@@ -83,6 +85,17 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
               <svg className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
           </div>
+          <div>
+            <label htmlFor="inp-year" className="block text-sm font-medium text-gray-700 mb-1">Tax Year</label>
+            <div className="relative self-start">
+              <select id="inp-year" value={year} onChange={e => setYear(Number(e.target.value) as TaxYear)}
+                className="w-full appearance-none truncate rounded-lg border-gray-300 border bg-white pl-3 pr-8 py-2 focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="2026">2026</option>
+                <option value="2027">2027 (Budget 2027)</option>
+              </select>
+              <svg className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </div>
+          </div>
           {filingStatus === 'married_two_incomes' && (
             <div>
               <label htmlFor="inp-spouse" className="block text-sm font-medium text-gray-700 mb-1">Spouse's Gross Annual Income</label>
@@ -101,7 +114,7 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
               <input id="inp-carer" type="checkbox" checked={homeCarer} onChange={e => setHomeCarer(e.target.checked)}
                 className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary" />
               <label htmlFor="inp-carer" className="text-sm text-gray-700">
-                Spouse at home cares for a dependent person (child with Child Benefit, person aged 65+ or incapacitated): Home Carer Tax Credit €{fmt(TAX_CREDITS.home_carer)}
+                Spouse at home cares for a dependent person (child with Child Benefit, person aged 65+ or incapacitated): Home Carer Tax Credit €{fmt((year === 2027 ? RATES_2027.TAX_CREDITS : TAX_CREDITS).home_carer)}
               </label>
             </div>
           )}
@@ -231,7 +244,7 @@ export default function SalaryCalculator({ initialGross = 50000, initialStatus =
         </div>
 
         <p className="text-xs text-gray-500 mt-4 leading-relaxed">
-          Estimate based on 2026 Irish tax rates, USC bands, and PRSI rates. Actual amounts may vary
+          Estimate based on {year} Irish tax rates, USC bands, and PRSI rates{year === 2027 ? ' (Budget 2027, Finance (No. 2) Bill 2026 as passed by the Dáil)' : ''}. Actual amounts may vary
           based on specific circumstances, additional reliefs, and Revenue determinations. This is not
           tax advice, consult <a href="https://www.revenue.ie" target="_blank" rel="noopener noreferrer" className="underline">Revenue.ie</a> or
           a tax advisor for your individual situation.

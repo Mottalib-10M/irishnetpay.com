@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, table } from '../fmt';
 import { FAMILY_LEAVE, CHILD_SUPPORT, GRADUATED_BANDS, IQA_LIMIT, CSP_HALF_LIMIT, IQA_FULL } from '../../../lib/welfare-2026';
 import { familyLeave } from '../../../lib/welfare-engine';
@@ -49,6 +50,7 @@ export const page: WelfarePage = {
       mini: 'mb-gap',
       miniHref: '/social-welfare/illness-benefit/',
     },
+    section2027('maternity-benefit'),
   ],
   faqs: [
     { q: 'How much is Maternity Benefit in 2026?', a: `${e(FAMILY_LEAVE.rate)} a week for ${W.maternity} weeks, the same for everyone who qualifies, whatever the salary. It is higher only when the Illness Benefit you would receive, with increases for a dependent partner and children, exceeds ${e(FAMILY_LEAVE.rate)}: that amount is then paid automatically, with no separate application.` },
@@ -58,6 +60,6 @@ export const page: WelfarePage = {
     { q: 'Do I pay tax on Maternity Benefit?', a: 'It is taxable income, but nothing is deducted from the weekly payment. Revenue reduces your tax credits and rate band, so any tax due is collected through your salary or your partner’s, if jointly assessed. USC and PRSI are not charged on the benefit, which makes it worth slightly more than the same gross salary.' },
     { q: 'Can my employer keep my Maternity Benefit?', a: 'Only if the employer continues to pay you during the leave. Where your contract provides full or partial pay during maternity leave, the employer will usually require the benefit to be paid to it, so that you do not receive both. Without such a payment from the employer, the benefit is yours.' },
   ],
-  sources: ['sw19', 'ciMb', 'ciPb', 'ciParb', 'govMb', 'swca'],
+  sources: ['sw19', 'ciMb', 'ciPb', 'ciParb', 'govMb', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/illness-benefit/', '/social-welfare/working-family-payment/', '/guides/tax-credits-ireland/'],
 };

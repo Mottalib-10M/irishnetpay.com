@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, p, date, src, table } from '../fmt';
 import { JB, JPRB, GRADUATED_BANDS, NOTIONAL_WEEKLY_EARNINGS, CHILD_SUPPORT, IQA_LIMIT, IQA_FULL } from '../../../lib/welfare-2026';
 import { jprbSchedule } from '../../../lib/welfare-engine';
@@ -61,6 +62,7 @@ ${table(['Average weekly earnings in 2024', 'Personal rate', 'Increase for a qua
 <p>Either payment can be withheld for up to nine weeks if you left work voluntarily without good reason or lost the job through misconduct. On Jobseeker's Benefit only, a worker under 55 whose redundancy payment exceeds ${e(JB.redundancyDisqualificationFrom)} faces a disqualification of one to nine weeks depending on the amount. A redundancy payment has no effect on the pay-related scheme.</p>
 <p>Both payments are taxable, collected by reducing your tax credits rather than at source. You receive a credited PRSI contribution for each week paid, which protects your record for the State Pension. The figures here were read on ${date('2026-10-05')} in the DSP's SW19 booklet and on Citizens Information.</p>`,
     },
+    section2027('jobseekers-benefit'),
   ],
   faqs: [
     { q: "Is Jobseeker's Benefit the same as Pay-Related Benefit?", a: `No. Since 31 March 2025 anyone fully unemployed after a job of their own claims the pay-related payment, set at a share of previous earnings up to ${e(l1.cap)} a week. Jobseeker's Benefit remains for people who still work part of the week, such as casual, seasonal or short-time workers, and is paid at graduated flat rates up to ${e(full.personal)} a week.` },
@@ -71,6 +73,6 @@ ${table(['Average weekly earnings in 2024', 'Personal rate', 'Increase for a qua
     { q: 'How do I apply?', a: `Online at MyWelfare.ie with a verified MyGovID, or at an Intreo Centre. Apply within ${JPRB.applyWithinWeeks} weeks of losing the job for the pay-related payment, and on the first day of unemployment for Jobseeker's Benefit, since its first ${JB.waitingDays} days are unpaid. Your employer does not need to send anything: the DSP takes the earnings from Revenue.` },
     { q: 'Is it taxed?', a: "Yes, both are taxable income, but no tax is deducted from the weekly payment. Revenue collects it by reducing the tax credits and rate band on your record, so the tax shows up on your next payslip or on the end-of-year statement. USC and PRSI are not charged on the benefit itself. Short-time work support is the one case that is not taxed." },
   ],
-  sources: ['sw19', 'ciJprb', 'ciJb', 'govJprb', 'govJb', 'swca'],
+  sources: ['sw19', 'ciJprb', 'ciJb', 'govJprb', 'govJb', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/jobseekers-allowance/', '/social-welfare/illness-benefit/', '/guides/prsi-social-insurance/', '/'],
 };

@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, p, table } from '../fmt';
 import { SPC } from '../../../lib/welfare-2026';
 import { statePension } from '../../../lib/welfare-engine';
@@ -51,6 +52,7 @@ ${table(['Age at drawdown', 'Maximum weekly rate 2026'], ages.map((a) => [String
       html: `<p>On top of the personal rate, a pensioner living alone gets ${e(SPC.livingAlone)} a week, and ${e(SPC.over80)} more from age 80. A dependent spouse or partner adds an increase for a qualified adult, scaled to the percentage of the maximum you receive and tapered on their own income, and dependent children add the Child Support Payment.</p>
 <p>The State Pension (Contributory) is taxable but is paid gross; Revenue collects any tax through other income such as an occupational pension. It is not means-tested, so savings and other pensions do not reduce it. Apply on MyWelfare.ie or on paper, choosing the drawdown date on the form. Anyone with fewer than ${n(SPC.minPaid)} paid contributions can ask about the State Pension (Non-Contributory), which is means-tested, or work on to 70 to complete the record.</p>`,
     },
+    section2027('state-pension'),
   ],
   faqs: [
     { q: 'How much is the State Pension in Ireland in 2026?', a: `The maximum State Pension (Contributory) is ${e(SPC.max, 2)} a week at 66, with ${n(SPC.tcaFull)} or more contributions under the Total Contributions Approach. It rises to ${e(SPC.byAge[70], 2)} if drawn at 70. Living alone adds ${e(SPC.livingAlone)} a week and being 80 or over adds ${e(SPC.over80)}.` },
@@ -60,6 +62,6 @@ ${table(['Age at drawdown', 'Maximum weekly rate 2026'], ages.map((a) => [String
     { q: 'Do credits from Jobseeker’s or Illness Benefit count?', a: `Yes, but only up to ${n(SPC.maxCredits)} under the Total Contributions Approach, and together with HomeCaring periods within the ${n(SPC.maxCreditsAndHomeCaring)} cap. Under the yearly average method, still blended into the calculation until 2033, all reckonable credits count. Credits never count towards the ${n(SPC.minPaid)} paid contributions needed to qualify.` },
     { q: 'Is the State Pension taxed?', a: 'Yes, it is taxable income, though it is paid without deduction. Revenue collects the tax by reducing the tax credits applied to an occupational or private pension, or to earnings. It is not means-tested, so savings, a lump sum or a private pension never reduce it.' },
   ],
-  sources: ['sw19', 'ciSp', 'govSpCalc', 'govSp', 'swca'],
+  sources: ['sw19', 'ciSp', 'govSpCalc', 'govSp', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/carers-allowance/', '/guides/prsi-social-insurance/', '/guides/pension-tax-relief/'],
 };

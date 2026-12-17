@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, p, src, table } from '../fmt';
 import { JA, CHILD_SUPPORT } from '../../../lib/welfare-2026';
 import { capitalMeans, meansFromWork, jobseekersAllowance } from '../../../lib/welfare-engine';
@@ -56,6 +57,7 @@ ${table(['Capital', 'Weekly means assessed'], [
 <p>When a partner is on Jobseeker's Pay-Related Benefit, half of it is deducted from your allowance, and if the two together fall below the family rate of Jobseeker's Allowance, the allowance is topped up to reach it; other means are then deducted. Claims in that situation are reviewed every 13 weeks, as the pay-related rate steps down. A household in which the partner gets Illness Benefit, a State Pension or Jobseeker's Benefit cannot receive more as a couple than one claimant with a qualified adult would.</p>
 <p>The allowance is not taxable. You must be at least 18 and out of school for three months, available for and genuinely seeking full-time work, and a full-time student cannot claim. Apply on ${src('govJa', 'gov.ie')} through MyWelfare.ie or at an Intreo Centre.</p>`,
     },
+    section2027('jobseekers-allowance'),
   ],
   faqs: [
     { q: "How much is Jobseeker's Allowance a week in 2026?", a: `The maximum personal rate is ${e(JA.personal)} from age 25, plus ${e(JA.adult, 2)} for a dependent partner and ${e(CHILD_SUPPORT.under12)} or ${e(CHILD_SUPPORT.over12)} per child depending on age. People aged 18 to 24 living at home without children get ${e(JA.personalUnder25, 2)}. What is actually paid is that maximum minus your weekly means.` },
@@ -65,6 +67,6 @@ ${table(['Capital', 'Weekly means assessed'], [
     { q: 'Is the under-25 rate always lower?', a: `No. The reduced ${e(JA.personalUnder25, 2)} applies only to claimants aged 18 to 24 without children who do not live independently with Rent Supplement, the Rental Accommodation Scheme or HAP. It also does not apply to people moving from Disability Allowance or who were in State care in the year before turning 18.` },
     { q: "What is the difference with Jobseeker's Benefit?", a: "Jobseeker's Benefit and Pay-Related Benefit depend on your PRSI record and ignore household income and savings. Jobseeker's Allowance ignores the PRSI record but tests the household's means. Someone who has run out of a PRSI-based payment, or never had enough contributions, moves to the allowance if the means test allows." },
   ],
-  sources: ['sw19', 'ciJa', 'ciJaMeans', 'ciJaWork', 'govJa', 'swca'],
+  sources: ['sw19', 'ciJa', 'ciJaMeans', 'ciJaWork', 'govJa', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/jobseekers-benefit/', '/social-welfare/working-family-payment/', '/minimum-wage-ireland/'],
 };

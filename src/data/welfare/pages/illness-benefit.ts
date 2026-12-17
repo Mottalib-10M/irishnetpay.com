@@ -1,4 +1,5 @@
 import type { WelfarePage } from '../types';
+import { section2027 } from '../rates-2027';
 import { e, n, table } from '../fmt';
 import { IB, GRADUATED_BANDS, CHILD_SUPPORT, IQA_FULL, IQA_REDUCED, IQA_LIMIT } from '../../../lib/welfare-2026';
 import { graduatedRate, illnessBenefitSpell } from '../../../lib/welfare-engine';
@@ -51,6 +52,7 @@ ${table(['Average weekly earnings in 2024', 'Personal rate', 'Qualified adult, m
       html: `<p>The claim must be made within ${IB.applyWithinWeeks} weeks of falling ill, online at MyWelfare.ie with a verified MyGovID account once your GP has completed the medical certificate, or on form IB1 posted with the paper certificate to the Department. The GP does not charge for the certificate itself, though the consultation may be charged. A late claim can lose part of the payment unless there is a good reason for the delay.</p>
 <p>When you are fit to return, the GP marks the last certificate as final and you close the claim on MyWelfare.ie. Working, including voluntary work or a course, needs written approval first.</p>`,
     },
+    section2027('illness-benefit'),
   ],
   faqs: [
     { q: 'How much is Illness Benefit per week in 2026?', a: `${e(full.personal)} if your average weekly earnings in 2024 were ${e(full.from)} or more; ${e(GRADUATED_BANDS[1].personal, 2)}, ${e(GRADUATED_BANDS[2].personal, 2)} or ${e(GRADUATED_BANDS[3].personal, 2)} below that. A dependent partner adds up to ${e(full.adult, 2)}, and each child ${e(CHILD_SUPPORT.under12)} or ${e(CHILD_SUPPORT.over12)} depending on age. Your current salary does not change the rate.` },
@@ -61,6 +63,6 @@ ${table(['Average weekly earnings in 2024', 'Personal rate', 'Qualified adult, m
     { q: 'What happens after two years?', a: `The payment stops at ${n(IB.daysLong)} days, or ${n(IB.daysShort)} with fewer than ${n(IB.longPaidContributions)} paid contributions. The Department writes beforehand. If you are permanently incapable of work, Invalidity Pension may follow; if your disability will last a year or more, Disability Allowance; and failing those, Supplementary Welfare Allowance.` },
     { q: 'Is Illness Benefit taxed?', a: 'Yes, the personal rate and the partner increase are taxable, the child amounts are not. No tax is taken from the payment itself: Revenue reduces your tax credits and standard rate band, so the tax is collected through your wages when you return to work, or through your spouse’s if you are jointly assessed.' },
   ],
-  sources: ['sw19', 'ciIb', 'govIb', 'swca'],
+  sources: ['sw19', 'ciIb', 'govIb', 'swca', 'ciRates2027'],
   related: ['/social-welfare/', '/social-welfare/maternity-benefit/', '/social-welfare/carers-allowance/', '/guides/prsi-social-insurance/'],
 };
